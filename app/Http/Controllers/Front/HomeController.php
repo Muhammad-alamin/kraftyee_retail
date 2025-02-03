@@ -595,9 +595,9 @@ class HomeController extends Controller
 
     public function contactStore(Request $request){
 
-        $request->validate([
-            'g-recaptcha-response' => 'required|captcha',
-        ]);
+        // $request->validate([
+        //     'g-recaptcha-response' => 'required|captcha',
+        // ]);
 
         $message = $request->message;
         $contactCustomer = new ContactUs();
