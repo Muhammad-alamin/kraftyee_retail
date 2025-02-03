@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Mail;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Mail\Mailable;
+use Illuminate\Queue\SerializesModels;
+
+class ReceiveContactInfo extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public $customerMessage;
+
+    public function __construct($message)
+    {
+        $this->customerMessage = $message;
+    }
+
+    public function build()
+    {
+        return $this->view('emails.receive_customer_message')
+                    ->with([
+                        'customerMessage' => $this->customerMessage,
+                    ]);
+    }
+}

@@ -1,0 +1,405 @@
+@extends('vendor.layouts.master')
+@section('content')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+    <!-- content @s -->
+    <div class="nk-content ">
+        <div class="container-fluid">
+            <div class="nk-content-inner">
+                <div class="nk-content-body">
+                    <div class="components-preview wide-md mx-auto">
+                        <div class="nk-block nk-block-lg">
+                            <form action="{{route('products.store')}}" method="POST" class="gy-3" enctype="multipart/form-data">
+                                @csrf
+                                <div class="col-lg-12">
+                                    <div class="">
+                                        <div class="card-inner">
+                                            <div class="card-head">
+                                                <h5 class="card-title">Create Product</h5>
+                                            </div>
+                                                <div class="row g-4">
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label">Category Name</label>
+                                                            <div class="form-control-wrap ">
+                                                                <div class="form-control-select">
+                                                                    <select class="form-control" id="default-06" name="category_id" id="category_id">
+                                                                        <option selected disabled>Select category</option>
+                                                                        @foreach($categories as $category)
+                                                                            <option value="{{$category->id}}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{$category->category_name}}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    @error('category_id')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="default-06">Parent Sub category Name</label>
+                                                            <div class="form-control-wrap ">
+                                                                <div class="form-control-select">
+                                                                    <select class="form-control" name="parent_sub_cat" id="parent_sub_cat">
+                                                                        <option selected disabled>Select Sub Category</option>
+                                                                    </select>
+                                                                    @error('parent_sub_cat')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="default-06">Child Sub category Name</label>
+                                                            <div class="form-control-wrap ">
+                                                                <div class="form-control-select">
+                                                                    <select class="form-control" name="child_sub_cat" id="child_sub_cat">
+                                                                        <option selected disabled>Select Sub Category</option>
+                                                                    </select>
+                                                                    @error('child_sub_cat')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_name" class="form-label">Product Name</label>
+                                                                    <input type="text" class="form-control" name="product_name" id="product_name" value="{{ old('product_name') }}" placeholder="Enter Product name">
+                                                                    @error('product_name')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_sku" class="form-label">Product SKU </label>
+                                                                    <input type="text" class="form-control" name="sku" id="sku" value="{{ old('sku') }}" placeholder="Enter Product SKU">
+                                                                    @error('sku')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_code" class="form-label">HS Code</label>
+                                                                    <input type="text" class="form-control" name="hs_code" id="hs_code" value="{{ old('hs_code') }}" placeholder="Enter HS Code">
+                                                                    @error('hs_code')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_description" class="form-label">Product Description</label>
+                                                                    <textarea class="form-control no-resize summernote-basic" name="product_description" id="product_description" placeholder="Enter product Description">{{ old('product_description') }}</textarea>
+                                                                    @error('product_description')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_code" class="form-label">Product Code</label>
+                                                                    <input type="text" class="form-control" name="product_code" id="product_code" value="{{ old('product_code') }}" placeholder="Enter product Code">
+                                                                    @error('product_code')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_code" class="form-label">Shipping Price</label>
+                                                                    <input type="text" class="form-control" name="shipping_price" id="shipping_price" value="{{ old('shipping_price') }}" placeholder="Enter Shipping Amount">
+                                                                    @error('shipping_price')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_code" class="form-label">Shipping weight</label>
+                                                                    <input type="text" class="form-control" name="shipping_weight" id="shipping_weight" value="{{ old('shipping_weight') }}" placeholder="Enter Shippping Weight">
+                                                                    @error('shipping_weight')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <label class="form-label">Buying Date</label>
+                                                                <div class="form-control-wrap">
+                                                                    <div class="form-icon form-icon-left">
+                                                                        <em class="icon ni ni-calendar"></em>
+                                                                    </div>
+                                                                    <input type="text" class="form-control date-picker" name="product_buying_date" data-date-format="dd-mm-yyyy" value="{{ old('product_buying_date') }}">
+                                                                </div>
+                                                                <div class="form-note">Date format <code>dd-mm-yyyy</code></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <label for="product_regular_price" class="form-label">Product Regular Price</label>
+                                                                <div class="form-control-wrap">
+                                                                    <div class="form-text-hint">
+                                                                        <span class="overline-title">Usd</span>
+                                                                    </div>
+                                                                    <input type="text" class="form-control" name="product_regular_price" id="product_regular_price" value="{{ old('product_regular_price') }}" placeholder="Enter Product Regular price">
+                                                                    @error('product_regular_price')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <div class="form-control-wrap">
+                                                                    <label for="product_quantity" class="form-label">Product Quantity </label>
+                                                                    <input type="text" class="form-control" name="product_quantity" id="product_quantity" value="{{ old('product_quantity') }}" placeholder="Enter Product quantity">
+                                                                    @error('product_quantity')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-10">
+                                                            <div class="form-group">
+                                                                <div class="form-group">
+                                                                    <label for="product_status" class="form-label">Product Status</label>
+                                                                    <div class="form-check">
+                                                                        <input type="radio" name="product_status" class="form-check-input" value="Active" id="Active" {{ old('product_status') == 'Active' ? 'checked' : '' }}>
+                                                                        <label  for="active">Active</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input type="radio" name="product_status" class="form-check-input" value="Inactive" id="Inactive" {{ old('product_status') == 'Inactive' ? 'checked' : '' }}>
+                                                                        <label for="inactive">Inactive</label>
+                                                                    </div>
+                                                                    @error('product_status')<i class="text-danger">{{ $message }}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group">
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" name="featured_product" class="form-check-input" value="1" id="featured_product" {{ old('featured_product') ? 'checked' : '' }}>
+                                                                    <label  for="featured_product">Featured Product</label>
+                                                                    @error('featured_product')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group">
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" name="best_selling" class="form-check-input" value="1" id="best_selling" {{ old('best_selling') ? 'checked' : '' }}>
+                                                                    <label  for="best_selling">Best Selling</label>
+                                                                    @error('best_selling')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group">
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" name="popular_product" class="form-check-input" value="1" id="popular_product" {{ old('popular_product') ? 'checked' : '' }}>
+                                                                    <label  for="popular_product">Popular Products</label>
+                                                                    @error('popular_product')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <label class="form-label" for="default-06">Upload Thumbnail Image</label>
+                                                                <div class="form-control-wrap">
+                                                                    <div class="custom-file">
+                                                                        <input type="file" name="thumbnail_image" id="images" multiple class="custom-file-input" >
+                                                                        <label class="custom-file-label" for="customFile"></label>
+                                                                        @error('thumbnail_image')<i class="text-danger">{{$message}}</i>@enderror
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-lg-6">
+                                                            <div class="form-group">
+                                                                <label class="form-label" for="default-06">Upload Multiple Product Image</label>
+                                                                <div class="form-control-wrap">
+                                                                    <div class="custom-file">
+                                                                        <input type="file" name="images[]" id="images" multiple class="custom-file-input" >
+                                                                        <label class="custom-file-label" for="customFile"></label>
+                                                                        @error('images')<i class="text-danger">{{$message}}</i>@enderror
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                        </div>
+                                    </div><!-- card -->
+                                </div>
+                                <br>
+                                <div class="col-lg-12">
+                                    <div class="nk-block-head nk-block-head-sm">
+                                        <div class="nk-block-between g-3">
+                                            <div class="nk-block-head-content">
+                                                <h3 class="nk-block-title page-title">Product Variant/ <strong class="text-primary small">(if you have)</strong></h3>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        @if(session('error'))
+                                            <div class=" alert alert-danger">
+                                                {{session()->get('error')}}
+                                            </div>
+                                        @endif
+
+                                        @if(session('success'))
+                                            <div class=" alert alert-success">
+                                                {{session()->get('success')}}
+                                            </div>
+                                        @endif
+                                    </div><!-- .nk-block-head -->
+                                    <div class="profile-ud-list">
+                                        <div class="profile-ud-item">
+                                                <div class="field_wrapper">
+                                                    @foreach(old('product_sku', ['']) as $index => $sku)
+                                                    <div style="display: flex; margin-bottom: 5px;">
+                                                        <input type="text" name="product_sku[]" value="{{ $sku }}" class="form-control" placeholder="SKU" style="width: 120px; margin-right: 5px;"/>
+                                                        <input type="text" name="product_colour[]" value="{{ old('product_colour.'.$index, '') }}" class="form-control" placeholder="Colour" style="width: 120px; margin-right: 5px;"/>
+                                                        <input type="text" name="product_size[]" value="{{ old('product_size.'.$index, '') }}" class="form-control" placeholder="Size" style="width: 120px; margin-right: 5px;"/>
+                                                        <input type="text" name="product_price[]" value="{{ old('product_price.'.$index, '') }}" class="form-control" placeholder="Price" style="width: 120px; margin-right: 5px;"/>
+                                                        <input type="text" name="product_stock[]" value="{{ old('product_stock.'.$index, '') }}" class="form-control" placeholder="Stock" style="width: 120px; margin-right: 5px;"/>
+                                                        @if($index === 0)
+                                                            <a href="javascript:void(0);" class="add_button btn btn-success btn-sm" title="Add field">Add</a>
+                                                        @else
+                                                            <a href="javascript:void(0);" class="remove_button btn btn-danger btn-sm" title="Remove field">Remove</a>
+                                                        @endif
+                                                    </div>
+                                                    @endforeach
+                                                </div>
+                                        </div>
+                                    </div><!-- .profile-ud-list -->
+                                </div>
+                                <br>
+                                <br>
+                                <div class="profile-ud wider">
+                                    <div class="form-group mt-2">
+                                        <button type="submit" class="btn btn-lg btn-primary">Submit</button>
+                                    </div>
+                                </div>
+                            </form>
+                            </div><!-- .nk-block -->
+                    </div><!-- .components-preview -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- content @e -->
+
+@endsection
+<script
+    src="https://code.jquery.com/jquery-3.6.0.js"
+    integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="
+    crossorigin="anonymous">
+
+</script>
+
+
+
+<!--<script type="text/javascript">
+    $(function (){
+        var category_id = $('[ name="category_id"]')
+
+        category_id.change(function (){
+            var id = $(this).val();
+
+            if (id)
+            {
+                $.ajax({
+                    url: "{{ url('/vendor/sub_category/')}}/"+id,
+                    type:"GET",
+                    dataType:"json",
+                    success: function(data){
+                        $("#subcategory").empty();
+                        $.each(data,function (key,value){
+                            $("#subcategory").append('<option value="'+value.id+'">'+value.subcat_name+'</option>').val(html.data.subcategory);
+                        });
+                    }
+                })
+            }
+
+            else {
+                alert('danger')
+            }
+        })
+    })
+</script>-->
+
+<script type="text/javascript">
+
+    $(document).ready(function() {
+
+        $("#add-more").click(function(){
+            var html = $(".copy").html();
+            $(".after-add-more").after(html);
+        });
+
+        $("body").on("click",".remove",function(){
+            $(this).parents(".control-group").remove();
+        });
+
+    });
+
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        var maxField = 10; //Input fields increment limitation
+        var addButton = $('.add_button'); //Add button selector
+        var wrapper = $('.field_wrapper'); //Input field wrapper
+        var fieldHTML = '<div style="display: flex"><input type="text" name="product_sku[]"  value="" class="form-control" placeholder="SKU" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_colour[]"  value="" class="form-control" placeholder="Colour" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_size[]"  value="" class="form-control" placeholder="Size" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_price[]"  value="" class="form-control" placeholder="price" style="width: 120px; margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_stock[]"  value="" class="form-control" placeholder="Stock" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><a href="javascript:void(0);" class="remove_button btn btn-danger btn-sm" style="margin-top: 5px;">Remove</a></div>'; //New input field html
+        var x = 1; //Initial field counter is 1
+
+        //Once add button is clicked
+        $(addButton).click(function(){
+            //Check maximum number of input fields
+            if(x < maxField){
+                x++; //Increment field counter
+                $(wrapper).append(fieldHTML); //Add field html
+            }
+        });
+
+        //Once remove button is clicked
+        $(wrapper).on('click', '.remove_button', function(e){
+            e.preventDefault();
+            $(this).parent('div').remove(); //Remove field html
+            x--; //Decrement field counter
+        });
+    });
+</script>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.field_range_wrapper').on('change', '.range-selector', function () {
+            var minValueField = $(this).siblings('.min-quantity');
+            if ($(this).val() === '>=' || $(this).val() === '>') {
+                $(minValueField).hide();
+            } else {
+                $(minValueField).show();
+            }
+        });
+
+        var maxField = 10; // Input fields increment limitation
+        var addButton = $('.add_range_button'); // Add button selector
+        var wrapper = $('.field_range_wrapper'); // Input field wrapper
+        var fieldHTML = '<div style="display: flex"><input type="text" name="min_quantity_range[]"  value="" class="form-control min-quantity" placeholder="Min Quantity" style="width: 120px; margin-right: 5px; margin-top: 5px;"/><select class="form-select form-control form-control-lg range-selector" name="selector_range[]" id="selector_range" style="width: 150px; margin-right: 5px; margin-top: 5px; padding:0px"><option selected disabled>Range Selector</option><option value="-">To (-)</option><option value=">="> More than or equal (>=)</option><option value=">">More than (>)</option></select><input type="text" name="max_quantity_range[]"  value="" class="form-control" placeholder="Max Quantity" style="width: 120px; margin-right: 5px; margin-top: 5px;"/><input type="text" name="price_range[]"  value="" class="form-control" placeholder="Price" style="width: 120px; margin-right: 5px; margin-top: 5px;"/><a href="javascript:void(0);" class="remove_range_button btn btn-danger btn-sm" style="margin-top: 5px;">Remove</a></div>'; // New input field HTML
+        var x = 1; // Initial field counter is 1
+
+        // Once add button is clicked
+        $(document).on('click', '.add_range_button', function () {
+            // Check maximum number of input fields
+            if (x < maxField) {
+                x++; // Increment field counter
+                $(wrapper).append(fieldHTML); // Add field HTML
+            }
+        });
+
+        // Once remove button is clicked
+        $(wrapper).on('click', '.remove_range_button', function (e) {
+            e.preventDefault();
+            $(this).parent('div').remove(); // Remove field HTML
+            x--; // Decrement field counter
+        });
+    });
+</script>
