@@ -332,7 +332,7 @@
                                 </div>
                             </div>
                         </form>
-                        <input type="hidden" id="hiddenAdminEmail"value="alamin5230@yahoo.com.sg">
+                        {{-- <input type="hidden" id="hiddenAdminEmail"value="alamin5230@yahoo.com.sg">
                         <input type="hidden" id="hiddenAdminPass" value="12345678">
                         <input type="hidden" id="hiddenSellerEmail"value="rahim@gmail.com">
                         <input type="hidden" id="hiddenSellerPass" value="12345">
@@ -355,7 +355,7 @@
                                 <td><p><button type="button" id="customerCredential" class="btn btn-success btn-sm btn-ellipse">Copy credential</button></p></td>
                             </tr>
                             </tbody>
-                        </table>
+                        </table> --}}
                     </div>
                 </div>
             </div>

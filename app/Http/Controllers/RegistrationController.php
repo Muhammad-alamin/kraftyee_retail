@@ -41,6 +41,7 @@ class RegistrationController extends Controller
             'name' => 'required',
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
+            'gst_number' => 'required',
             'password' => 'required|confirmed',
             'g-recaptcha-response' => 'required|captcha'
         ]);
@@ -49,13 +50,14 @@ class RegistrationController extends Controller
 
         $user->name = $request->name;
         $user->email = $request->email;
+        $user->gst_number = $request->gst_number;
         $user->mobile = $request->phone;
         $user->password = Hash::make($request->password);
         $user->role_as = 'vendor';
 
         $user->save();
-        Toastr::success('Please wait for Admin approval', 'Registration Successfully done', ["positionClass" => "toast-top-right"]);
-        return view('vendorRegistration.success');
+        Toastr::success('Registration Successfully done',  ["positionClass" => "toast-top-right"]);
+        return redirect()->route('login');
     }
 
     /**

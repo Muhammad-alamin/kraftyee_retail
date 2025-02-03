@@ -8,9 +8,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="A powerful and conceptual apps base dashboard template that especially build for developers and programmers.">
     <!-- Fav Icon  -->
-    <link rel="shortcut icon" href="./images/favicon.png">
+    <link rel="shortcut icon" href="{{asset('assets/favicon.png')}}">
     <!-- Page Title  -->
-    <title>Register | DashLite Admin Template</title>
+    <title>Register | Kraftyee Ecommerce</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('assets/css/dashlite.css')}}">
     <link id="skin-default" rel="stylesheet" href="{{asset('assets/css/theme.css')}}">
@@ -57,6 +57,12 @@
                                     <label for="email" class="form-label">Mobile No</label>
                                     <input type="text" name="mobile" class="form-control form-control-lg" id="mobile" value="{{old('mobile', isset($user)?$user->mobile:null)}}" placeholder="Enter Your Valid Mobile No">
                                     @error('mobile')<i class="text-danger">{{$message}}</i>@enderror
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="gst_number" class="form-label">GST number</label>
+                                    <input type="text" name="gst_number" class="form-control form-control-lg" id="gst_number" value="{{old('gst_number', isset($user)?$user->gst_number:null)}}" placeholder="Enter Your Valid GST No">
+                                    @error('gst_number')<i class="text-danger">{{$message}}</i>@enderror
                                 </div>
 
                                 <div class="form-group">
