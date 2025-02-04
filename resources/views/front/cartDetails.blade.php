@@ -30,7 +30,7 @@
     <!-- End of Main -->
     <!-- Modal -->
         <!-- Modal -->
-        <div id="ex1" class="modal">
+        {{-- <div id="ex1" class="modal">
             <div id="err" style="color: red"></div>
             <form method="POST" id="handleAjax">
                 <div class="tab-content">
@@ -117,5 +117,5 @@
             </div>
         </form>
         <a href="#" rel="modal:close">Close</a>
-    </div>
+    </div> --}}
 @endsection
