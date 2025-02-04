@@ -12,6 +12,8 @@
 
 
 <!-- Plugin JS File -->
+<script src="{{asset('front/assets/js/main.min.js')}}"></script>
+
 <script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
 <script src="{{asset('front/assets/vendor/sticky/sticky.js')}}"></script>
 <script src="{{asset('front/assets/vendor/jquery.plugin/jquery.plugin.min.js')}}"></script>
@@ -31,7 +33,6 @@
 
 
 <!-- Main JS File -->
-<script src="{{asset('front/assets/js/main.min.js')}}"></script>
 <script src="{{asset('front/assets/js/TimeCircles.js')}}"></script>
 
 <script>
