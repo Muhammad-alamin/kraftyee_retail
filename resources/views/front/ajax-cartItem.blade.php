@@ -166,7 +166,7 @@
                                             Proceed to checkout<i class="w-icon-long-arrow-right"></i>
                                         </button>
                                     @else
-                                        <a href="#ex1" rel="modal:open" class="btn btn-block btn-dark btn-icon-right btn-rounded  btn-checkout">
+                                        <a href="{{route('login')}}" class="btn btn-block btn-dark btn-icon-right btn-rounded  btn-checkout">
                                             Proceed to checkout<i class="w-icon-long-arrow-right"></i>
                                         </a>
                                     @endif
