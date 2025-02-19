@@ -42,8 +42,7 @@ class ProductController extends Controller
         $data ['product'] = DB::table('products')
             ->join('categories','products.category_id', 'categories.id')
             ->join('users','products.user_id', 'users.id')
-            ->join('brands','products.brand_id', 'brands.id')
-            ->select('categories.category_name','users.name','brands.brand_name','products.*')
+            ->select('categories.category_name','users.name','products.*')
             ->where('products.id',$id)
             ->first();
         return view('vendor.product.details',$data);
@@ -104,7 +103,7 @@ class ProductController extends Controller
         $data->hs_code = $request->hs_code;
         $data->shipping_price = $request->shipping_price;
         $data->shipping_weight = $request->shipping_weight;
-        $data->product_buying_date = $request->product_buying_date;
+        $data->shipping_time = $request->shipping_time;
         $data->product_regular_price = $request->product_regular_price;
         $data->product_quantity = $request->product_quantity;
         $data->product_status = $request->product_status;
@@ -208,7 +207,6 @@ class ProductController extends Controller
      */
     public function update(Request $request, $id)
     {
-
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('products.index');
@@ -225,8 +223,8 @@ class ProductController extends Controller
                 'shipping_price' => 'required',
                 'shipping_weight' => 'required',
             ]);
-
-            $product = Product::find($id);
+            $d_id = decrypt($id);
+            $product = Product::find($d_id);
 
             $product->category_id = $request->category_id;
             $product->user_id = auth()->user()->id;
@@ -239,7 +237,7 @@ class ProductController extends Controller
             $product->hs_code = $request->hs_code;
             $product->shipping_price = $request->shipping_price;
             $product->shipping_weight = $request->shipping_weight;
-            $product->product_buying_date = $request->product_buying_date;
+            $product->shipping_time = $request->shipping_time;
             $product->product_regular_price = $request->product_regular_price;
             $product->product_quantity = $request->product_quantity;
             $product->product_status = $request->product_status;
@@ -298,21 +296,23 @@ class ProductController extends Controller
             $d = $request->all();
             $attributes = Attributes::where('product_id', $id)->get();
 
-            foreach ($d['product_sku'] as $key => $skuData) {
-                if (!empty($skuData)) {
-                    if (isset($attributes[$key])) {
-                        $sku = $attributes[$key];
-                    } else {
-                        $sku = new Attributes();
-                        $sku->product_id = $id;
-                    }
+            if(isset($d['product_sku'])){
+                foreach ($d['product_sku'] as $key => $skuData) {
+                    if (!empty($skuData)) {
+                        if (isset($attributes[$key])) {
+                            $sku = $attributes[$key];
+                        } else {
+                            $sku = new Attributes();
+                            $sku->product_id = $id;
+                        }
 
-                    $sku->attributes_sku = $d['product_sku'][$key];
-                    $sku->attributes_colour = $d['product_colour'][$key];
-                    $sku->attributes_size = $d['product_size'][$key];
-                    $sku->attributes_price = $d['product_price'][$key];
-                    $sku->attributes_stock = $d['product_stock'][$key];
-                    $sku->save();
+                        $sku->attributes_sku = $d['product_sku'][$key];
+                        $sku->attributes_colour = $d['product_colour'][$key];
+                        $sku->attributes_size = $d['product_size'][$key];
+                        $sku->attributes_price = $d['product_price'][$key];
+                        $sku->attributes_stock = $d['product_stock'][$key];
+                        $sku->save();
+                    }
                 }
             }
             session()->flash('success', 'Product Updated Successfully');

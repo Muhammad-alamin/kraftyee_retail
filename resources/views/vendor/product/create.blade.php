@@ -125,14 +125,17 @@
                                                         </div>
                                                         <div class="col-lg-6">
                                                             <div class="form-group">
-                                                                <label class="form-label">Buying Date</label>
+                                                                <label class="form-label" for="shipping_time">Shipping Time</label>
                                                                 <div class="form-control-wrap">
-                                                                    <div class="form-icon form-icon-left">
-                                                                        <em class="icon ni ni-calendar"></em>
+                                                                    <div class="form-control-select">
+                                                                        <select class="form-control" name="shipping_time" id="shipping_time">
+                                                                            <option selected disabled>Select Shipping Time</option>
+                                                                            <option value="15-45 days" {{ old('shipping_time') == '15-45 days' ? 'selected' : '' }}>15-45 days</option>
+                                                                            <option value="5-7 days" {{ old('shipping_time') == '5-7 days' ? 'selected' : '' }}>5-7 days</option>
+                                                                        </select>
+                                                                        @error('shipping_time')<i class="text-danger">{{$message}}</i>@enderror
                                                                     </div>
-                                                                    <input type="text" class="form-control date-picker" name="product_buying_date" data-date-format="dd-mm-yyyy" value="{{ old('product_buying_date') }}">
                                                                 </div>
-                                                                <div class="form-note">Date format <code>dd-mm-yyyy</code></div>
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-6">

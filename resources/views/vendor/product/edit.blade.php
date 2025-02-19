@@ -10,6 +10,7 @@
                     <div class="components-preview wide-md mx-auto">
                         <form action="{{route('products.update', encrypt($product->id))}}" method="post" class="gy-3" enctype="multipart/form-data">
                             @csrf
+                            @method('PUT') <!-- or PATCH -->
                         <div class="nk-block nk-block-lg">
                             <div class="col-lg-12">
                                 <div class="">
@@ -24,7 +25,7 @@
                                                     <div class="form-group">
                                                         <label class="form-label">Category Name</label>
                                                         <div class="form-control-wrap">
-                                                            <select class="form-select form-control form-control-lg" name="category_id" id="category" data-search="on">
+                                                            <select class=" form-control" name="category_id" id="category" data-search="on">
                                                                 <option selected="" disabled="" >Select Category</option>
                                                                 @foreach($categories as $key=>$category)
                                                                     <option  @if(old('category_id',isset($product)?$product->category_id:null)  == $category->id) selected @endif value="{{$category->id}}">{{$category->category_name}}</option>
@@ -134,14 +135,17 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="form-group">
-                                                        <label class="form-label">Buying Date</label>
+                                                        <label class="form-label" for="shipping_time">Shipping Time</label>
                                                         <div class="form-control-wrap">
-                                                            <div class="form-icon form-icon-left">
-                                                                <em class="icon ni ni-calendar"></em>
+                                                            <div class="form-control-select">
+                                                                <select class="form-control" name="shipping_time" id="shipping_time">
+                                                                    <option selected disabled>Select Shipping Time</option>
+                                                                    <option value="15-45 days" {{ old('shipping_time', $product->shipping_time) == '15-45 days' ? 'selected' : '' }}>15-45 days</option>
+                                                                    <option value="5-7 days" {{ old('shipping_time', $product->shipping_time) == '5-7 days' ? 'selected' : '' }}>5-7 days</option>
+                                                                </select>
+                                                                @error('shipping_time')<i class="text-danger">{{$message}}</i>@enderror
                                                             </div>
-                                                            <input type="text" class="form-control date-picker" value="{{old('product_buying_date', isset($product)?$product->product_buying_date:null)}}" name="product_buying_date" data-date-format="dd-mm-yyyy">
                                                         </div>
-                                                        <div class="form-note">Date format <code>dd-mm-yyyy</code></div>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6">

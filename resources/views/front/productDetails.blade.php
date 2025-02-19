@@ -360,14 +360,14 @@
                                                     <label>Store Name:</label>
                                                     <span class="detail">{{$brandImage->name}}</span>
                                                 </li>
-                                                <li class="store-address">
+                                                {{-- <li class="store-address">
                                                     <label>Address:</label>
                                                     <span class="detail">{{$brandImage->address}}</span>
                                                 </li>
                                                 <li class="store-phone">
                                                     <label>Phone:</label>
                                                     <a href="">{{$brandImage->mobile}}</a>
-                                                </li>
+                                                </li> --}}
                                             </ul>
                                             <a href="{{route('single.brand',encrypt($brandImage->id))}}"
                                                class="btn btn-dark btn-link btn-underline btn-icon-right">Visit

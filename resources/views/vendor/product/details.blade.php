@@ -53,12 +53,6 @@
                                                         <span class="profile-ud-value">{{$product->name}}</span>
                                                     </div>
                                                 </div>
-                                                <div class="profile-ud-item">
-                                                    <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Brand name</span>
-                                                        <span class="profile-ud-value">{{$product->brand_name}}</span>
-                                                    </div>
-                                                </div>
                                                 <div class="profile-ud-item col-lg-12">
                                                     <div class="profile-ud wider">
                                                         <span class="profile-ud-label">Product Description</span>

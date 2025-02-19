@@ -41,6 +41,10 @@ Route::resource('registration','RegistrationController');
 //admin route
 Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
 
+    //main page seo
+    Route::get('admin/mainPage_seo/create', 'Admin\MainPageSeoController@create')->name('admin.mainPage_seo.create');
+    Route::post('admin/mainPage_seo/store','Admin\MainPageSeoController@store')->name('admin.mainPage_seo.store');
+    Route::put('admin/mainPage_seo/update/{id}','Admin\MainPageSeoController@update')->name('admin.mainPage_seo.update');
     //backup Controller
     Route::resource('backups','Admin\BackupController');
     Route::get('backups/download/{file_name}','Admin\BackupController@download')->name('backups.download');

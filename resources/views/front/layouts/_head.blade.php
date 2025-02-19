@@ -1,11 +1,20 @@
 <head>
+    <?php
+        $mainPageSeo = DB::table('home_page_seos')->first();
+    ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 
-    <title>Kraftyee E-commerce</title>
+    @if (isset($mainPageSeo->mainpage_seo_description))
+        <meta name="description" content="{{$mainPageSeo->mainpage_seo_description}} @yield('description')">
+    @endif
+    @if (isset($mainPageSeo->mainpage_seo_keywords))
+        <meta name="keywords" content="{{$mainPageSeo->mainpage_seo_keywords}} @yield('keywords')">
+    @endif
 
-    <meta name="keywords" content="Marketplace ecommerce responsive HTML5 Template" />
-    <meta name="description" content="Wolmart is powerful marketplace &amp; ecommerce responsive Html5 Template.">
+    @if (isset($mainPageSeo->mainpage_seo_title))
+        <title>{{$mainPageSeo->mainpage_seo_title}}. @yield('title')</title>
+    @endif
     <meta name="author" content="D-THEMES">
     <meta name="csrf-token" content="{{csrf_token()}}">
     <!-- Favicon -->

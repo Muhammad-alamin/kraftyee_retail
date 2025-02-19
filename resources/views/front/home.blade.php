@@ -59,8 +59,8 @@
                                 <i class="w-icon-truck"></i>
                             </span>
                         <div class="icon-box-content">
-                            <h4 class="icon-box-title">Free Shipping & Returns</h4>
-                            <p class="text-default">15 to 30 days & 5-7 days</p>
+                            <h4 class="icon-box-title">Free Returns</h4>
+                            <p class="text-default">Condition Apply</p>
                         </div>
                     </div>
                     <div class="swiper-slide icon-box icon-box-side text-dark">
@@ -77,8 +77,8 @@
                                 <i class="w-icon-money"></i>
                             </span>
                         <div class="icon-box-content">
-                            <h4 class="icon-box-title">Money Back Guarantee</h4>
-                            <p class="text-default">Any back within 30 days</p>
+                            <h4 class="icon-box-title">Returns Accepted</h4>
+                            <p class="text-default">below up to 30days</p>
                         </div>
                     </div>
                     <div class="swiper-slide icon-box icon-box-side text-dark icon-box-chat">
@@ -169,13 +169,13 @@
                     @foreach($top_categories as $category)
                         <div class="swiper-slide category-wrap">
                             <div class="swiper-slide category category-classic category-absolute overlay-zoom br-xs">
-                                <a href="shop-banner-sidebar.html" class="category-media">
+                                <a href="{{route('category.product', encrypt($category->id))}}" class="category-media">
                                     <img src="{{$category->category_image}}" alt="Category"
                                          width="130" height="130">
                                 </a>
                                 <div class="category-content">
                                     <h4 class="category-name">{{$category->category_name}}</h4>
-                                    <a href="shop-banner-sidebar.html"
+                                    <a href="{{route('category.product', encrypt($category->id))}}"
                                        class="btn btn-primary btn-link btn-underline">Shop
                                         Now</a>
                                 </div>
