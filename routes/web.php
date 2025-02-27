@@ -45,6 +45,15 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::get('admin/mainPage_seo/create', 'Admin\MainPageSeoController@create')->name('admin.mainPage_seo.create');
     Route::post('admin/mainPage_seo/store','Admin\MainPageSeoController@store')->name('admin.mainPage_seo.store');
     Route::put('admin/mainPage_seo/update/{id}','Admin\MainPageSeoController@update')->name('admin.mainPage_seo.update');
+
+    //Front Content Creat/edit
+    Route::get('admin/frontContent/create', 'Admin\FrontContentController@create')->name('admin.frontContent.create');
+    Route::post('admin/frontContent/store','Admin\FrontContentController@store')->name('admin.frontContent.store');
+    Route::put('admin/frontContent/update/{id}','Admin\FrontContentController@update')->name('admin.frontContent.update');
+    Route::get('admin/frontContent/list','Admin\FrontContentController@index')->name('admin.frontContent.list');
+    Route::get('edit/admin/frontContent/{id}','Admin\FrontContentController@edit')->name('admin.frontContent.edit');
+    Route::get('delete/admin/frontContent/{id}','Admin\FrontContentController@delete')->name('admin.frontContent.delete');
+
     //backup Controller
     Route::resource('backups','Admin\BackupController');
     Route::get('backups/download/{file_name}','Admin\BackupController@download')->name('backups.download');

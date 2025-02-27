@@ -283,6 +283,24 @@
                     <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="ni ni-menu-squared"></em></span>
+                            <span class="nk-menu-text">Front Content</span>
+                        </a>
+                        <ul class="nk-menu-sub">
+                            <li class="nk-menu-item">
+                                <a href="{{route('admin.frontContent.create')}}" class="nk-menu-link @if(request()->routeIs('category.create'))  active @endif">
+                                    <span class="nk-menu-text">Front Content Create</span>
+                                </a>
+                            </li>
+                            <li class="nk-menu-item">
+                                <a href="{{route('admin.frontContent.list')}}" class="nk-menu-link @if(request()->routeIs('category.index'))  active @endif">
+                                    <span class="nk-menu-text">Front Content List</span>
+                                </a>
+                            </li>
+                        </ul><!-- .nk-menu-sub -->
+                    </li><!-- .nk-menu-item -->
+                    <li class="nk-menu-item has-sub">
+                        <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
+                            <span class="nk-menu-icon"><em class="ni ni-menu-squared"></em></span>
                             <span class="nk-menu-text">Parent Footer</span>
                         </a>
                         <ul class="nk-menu-sub">
