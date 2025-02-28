@@ -54,9 +54,10 @@ class RegistrationController extends Controller
         $user->mobile = $request->phone;
         $user->password = Hash::make($request->password);
         $user->role_as = 'vendor';
+        $user->status = 'Inactive';
 
         $user->save();
-        Toastr::success('Registration Successfully done',  ["positionClass" => "toast-top-right"]);
+        Toastr::success('Registration Successfully done', ["positionClass" => "toast-top-right"]);
         return redirect()->route('login');
     }
 

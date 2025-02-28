@@ -313,7 +313,7 @@
                                             </div>
                                         @endif
                                     </div>
-                                    <div class="row cols-md-3">
+                                    {{-- <div class="row cols-md-3">
                                         <div class="mb-3">
                                             <h5 class="sub-title font-weight-bold"><span class="mr-3">1.</span>Free
                                                 Shipping &amp; Return</h5>
@@ -332,7 +332,7 @@
                                             <p class="detail pl-5">Get 20%-50% off items over 50$ for a month or
                                                 over 250$ for a year with our special credit card.</p>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                 </div>
                                 <div class="tab-pane" id="product-tab-vendor">
                                     <div class="row mb-3">
@@ -827,33 +827,17 @@
                         <div class="sidebar-content scrollable">
                             <div class="sticky-sidebar">
                                 <div class="widget widget-icon-box mb-6">
-                                    <div class="icon-box icon-box-side">
-                                            <span class="icon-box-icon text-dark">
-                                                <i class="w-icon-truck"></i>
-                                            </span>
-                                        <div class="icon-box-content">
-                                            <h4 class="icon-box-title">Free Shipping & Returns</h4>
-                                            <p>15 to 30 days & 5-7 days</p>
+                                    @foreach ($frontend_contents as $frontend_content)
+                                        <div class="icon-box icon-box-side">
+                                                <span class="icon-box-icon text-dark">
+                                                    <i class="{{$frontend_content->image_of_content}}"></i>
+                                                </span>
+                                            <div class="icon-box-content">
+                                                <h4 class="icon-box-title">{{$frontend_content->title_of_content}}</h4>
+                                                <p>{{$frontend_content->description_of_content}}</p>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="icon-box icon-box-side">
-                                            <span class="icon-box-icon text-dark">
-                                                <i class="w-icon-bag"></i>
-                                            </span>
-                                        <div class="icon-box-content">
-                                            <h4 class="icon-box-title">Secure Payment</h4>
-                                            <p>We ensure secure payment</p>
-                                        </div>
-                                    </div>
-                                    <div class="icon-box icon-box-side">
-                                            <span class="icon-box-icon text-dark">
-                                                <i class="w-icon-money"></i>
-                                            </span>
-                                        <div class="icon-box-content">
-                                            <h4 class="icon-box-title">Money Back Guarantee</h4>
-                                            <p>Any back within 30 days</p>
-                                        </div>
-                                    </div>
+                                    @endforeach
                                 </div>
                                 <!-- End of Widget Icon Box -->
 

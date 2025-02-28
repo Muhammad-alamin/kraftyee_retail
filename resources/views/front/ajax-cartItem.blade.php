@@ -94,7 +94,7 @@
                                 <button  type="submit" class="remove-item-cart" data-cart_id="{{$cart->id}}"><i class="fas fa-times"></i></button>
                             </td>
                         </tr>
-                        <?php $total_amount = $total_amount + ($cart->pro_price*$cart->pro_quantity); ?>
+                        <?php $total_amount = $total_amount + (number_format($cart->pro_price*$cart->pro_quantity,2)); ?>
                     @endforeach
                     </tbody>
                 </table>

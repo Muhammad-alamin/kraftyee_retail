@@ -14,6 +14,7 @@ use App\Model\Category;
 use App\Model\Compare;
 use App\Model\ContactUs;
 use App\Model\FooterContent;
+use App\Model\frontContent;
 use App\Model\GalleryImage;
 use App\Model\Order;
 use App\Model\Product;
@@ -54,6 +55,7 @@ class HomeController extends Controller
    public function index(Request $request){
        $data['users'] = User::where('role_as',  'vendor')->get();
        $data['sliders'] = Slider::all();
+       $data['frontend_contents'] = frontContent::limit(4)->get();
        $data['featured_products'] = Product::where('product_approval','=','Approved')->
            where( 'product_status','=','Active')->where('featured_products',1)->limit(5)->get();
 
@@ -326,6 +328,7 @@ class HomeController extends Controller
     public function productDetails($id){
        $d_id = decrypt($id);
         //$data['product_attributes']= Attributes::with('product')->where('product_id',$id)->get();
+        $data['frontend_contents'] = frontContent::limit(4)->get();
         $data['marketing_banners'] = Banner::orderBy('id','DESC')->limit(1)->get();
         $data['product'] = Product::with('category', 'subCategory','attributes')->findOrFail($d_id);
         $data['brandImage'] = User::where('id',$data['product']->user_id)->first();

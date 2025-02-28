@@ -74,11 +74,9 @@
                                 </div>
                             </form>
                         </div>
-                        <p class="text-center">Sign in with social account</p>
+                        <p class="text-center">Sign in with Google account</p>
                         <div class="social-icons social-icon-border-color d-flex justify-content-center">
-                            <a href="javascript:void(0)" class="social-icon social-facebook w-icon-facebook"></a>
-                            <a href="javascript:void(0)" class="social-icon social-twitter w-icon-twitter"></a>
-                            <a href="javascript:void(0)" class="social-icon social-google fab fa-google"></a>
+                            <a href="{{ url('authorized/google') }}" class="social-icon social-google fab fa-google"></a>
                         </div>
                     </div>
                 </div>

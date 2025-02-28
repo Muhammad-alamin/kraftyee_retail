@@ -132,9 +132,12 @@
                             <li class="nk-menu-item">
                                 <a href="{{route('admin.product.approval')}}" class="nk-menu-link "><span class="nk-menu-text">Product - Approval</span></a>
                             </li>
+                            <li class="nk-menu-item">
+                                <a href="{{route('user.index')}}" class="nk-menu-link"><span class="nk-menu-text ">Vendor - Approval</span></a>
+                            </li>
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item -->
-                    {{-- <li class="nk-menu-item has-sub">
+                    <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="ni ni-offer"></em></span>
                             <span class="nk-menu-text">Coupon</span>
@@ -147,7 +150,7 @@
                                 <a href="{{route('view-coupons')}}" class="nk-menu-link @if(request()->routeIs('view-coupons'))  active @endif"><span class="nk-menu-text">View Coupon</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
-                    </li><!-- .nk-menu-item -->
+                    {{-- </li><!-- .nk-menu-item -->
                     <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="ni ni-view-panel-fill"></em></span>

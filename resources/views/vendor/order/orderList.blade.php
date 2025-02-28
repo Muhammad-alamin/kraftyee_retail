@@ -36,7 +36,7 @@
                                         </thead>
                                         <tbody>
                                         @foreach($orders as $key=>$order)
-                                            @if($order->brand->user_id == auth()->user()->id)
+                                            @if($order->vendor_id == auth()->user()->id)
                                                 <tr class="nk-tb-item">
                                                     <td class="nk-tb-col">
                                                         <div class="user-card">

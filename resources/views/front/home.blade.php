@@ -54,42 +54,18 @@
                     }
                 }">
                 <div class="swiper-wrapper row cols-md-4 cols-sm-3 cols-1">
+                    @foreach ($frontend_contents as $frontend_content)
                     <div class="swiper-slide icon-box icon-box-side text-dark">
                             <span class="icon-box-icon icon-shipping">
-                                <i class="w-icon-truck"></i>
+                                <i class="{{$frontend_content->image_of_content}}"></i>
                             </span>
                         <div class="icon-box-content">
-                            <h4 class="icon-box-title">Free Returns</h4>
-                            <p class="text-default">Condition Apply</p>
+                            <h4 class="icon-box-title">{{$frontend_content->title_of_content}}</h4>
+                            <p class="text-default">{{$frontend_content->description_of_content}}</p>
                         </div>
                     </div>
-                    <div class="swiper-slide icon-box icon-box-side text-dark">
-                            <span class="icon-box-icon icon-payment">
-                                <i class="w-icon-bag"></i>
-                            </span>
-                        <div class="icon-box-content">
-                            <h4 class="icon-box-title">Secure Payment</h4>
-                            <p class="text-default">We ensure secure payment</p>
-                        </div>
-                    </div>
-                    <div class="swiper-slide icon-box icon-box-side text-dark icon-box-money">
-                            <span class="icon-box-icon icon-money">
-                                <i class="w-icon-money"></i>
-                            </span>
-                        <div class="icon-box-content">
-                            <h4 class="icon-box-title">Returns Accepted</h4>
-                            <p class="text-default">below up to 30days</p>
-                        </div>
-                    </div>
-                    <div class="swiper-slide icon-box icon-box-side text-dark icon-box-chat">
-                            <span class="icon-box-icon icon-chat">
-                                <i class="w-icon-chat"></i>
-                            </span>
-                        <div class="icon-box-content">
-                            <h4 class="icon-box-title">Customer Support</h4>
-                            <p class="text-default">Call or email us 24/7</p>
-                        </div>
-                    </div>
+                    @endforeach
+
                 </div>
             </div>
             <div class="swiper-container swiper-theme category-banner-3cols pt-2 pb-10"

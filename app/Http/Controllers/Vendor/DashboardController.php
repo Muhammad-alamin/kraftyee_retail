@@ -55,7 +55,7 @@ class DashboardController extends Controller
             ->where('order_date',$date)
             ->where('vendor_id', auth()->user()->id)
             ->where('status','Delivered')
-            ->sum('grand_total','-','delivery_charge');
+            ->sum('product_price');
 
         //today orders
         $today_orders =  DB::table('orders')
@@ -111,7 +111,7 @@ class DashboardController extends Controller
             return redirect()->route('vendor.view.profile');
         }
         else
-        { 
+        {
             $decrypt_id = decrypt($id);
             $request->validate([
                 'name' => 'required',

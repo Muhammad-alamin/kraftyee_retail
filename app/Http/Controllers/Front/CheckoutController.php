@@ -255,7 +255,7 @@ class CheckoutController extends Controller
         // Create a new Stripe Checkout Session
         $session = \Stripe\Checkout\Session::create(
             [
-                'shipping_address_collection' => ['allowed_countries' => ['US', 'CA',]],
+                // 'shipping_address_collection' => ['allowed_countries' => ['US', 'CA',]],
                 'shipping_options' => [
                   [
                     'shipping_rate_data' => [

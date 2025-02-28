@@ -357,6 +357,10 @@
                             </tbody>
                         </table> --}}
                     </div>
+                    <p class="text-center">Sign in with Google account</p>
+                        <div class="social-icons social-icon-border-color d-flex justify-content-center">
+                            <a href="{{ url('authorized/google') }}" class="social-icon social-google fab fa-google"></a>
+                        </div>
                 </div>
             </div>
         </div>

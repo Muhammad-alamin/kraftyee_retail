@@ -31,9 +31,9 @@ return [
     ],
 
     'google' => [
-        'client_id' => env('GOOGLE_CLIENT_ID'),
-        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-        'redirect' => 'http://127.0.0.1:8000/login/google/callback',
+        'client_id' => '979963601664-n20mnqjjg08154u3lst7u0e24ifgood1.apps.googleusercontent.com',
+        'client_secret' => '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',
+        'redirect' => 'https://www.kraftyee.com/authorized/google/callback',
     ],
 
     'facebook' => [
