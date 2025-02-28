@@ -33,7 +33,7 @@ Route::get('/admin/dashboard', 'Admin\DashboardController@index')->name('admin.d
 // Route::get('login/google/callback', 'Auth\LoginController@handleGoogleCallback');
 
 Route::get('authorized/google', 'LoginWithGoogleController@redirectToGoogle');
-Route::get('authorized/google/callback', 'LoginWithGoogleControllerr@handleGoogleCallback');
+Route::get('authorized/google/callback', 'LoginWithGoogleController@handleGoogleCallback');
 
 //facebook login
 Route::get('login/facebook', 'Auth\LoginController@redirectToFacebook')->name('login.facebook');
