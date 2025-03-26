@@ -233,60 +233,50 @@ class CheckoutController extends Controller
         Session::put('grand_total', $data['grand_total']);
         Session::put('payment_method', 'card');
         Session::forget('session_id');
+
         // Set your Stripe API key
         Stripe::setApiKey(config('services.stripe.secret'));
+        $encryptedOrderId = encrypt($order->id); // Encrypt the order ID
 
-        // stripe line items products fetch from loop
-
-        // Get coupon amount from session (ensure it's numeric)
-        $coupon_amount = Session::get('CouponAmount', 0);
-        $grand_total = $data['grand_total'] - $coupon_amount; // Subtract coupon from total
-
-        // Ensure grand total does not go below zero
-        if ($grand_total < 0) {
-            $grand_total = 0;
-        }
-
-        // Stripe line items (products)
-        $product = [];
-        $catProducts = Cart::with('product')->where(['session_id' => $session_id])->get();
-
-        foreach ($catProducts as $pro) {
-            $product[] = [
-                'price_data' => [
-                    'currency' => 'usd',
-                    'product_data' => ['name' => $pro->pro_name],
-                    'unit_amount' => $pro->pro_price * 100, // Convert to cents
-                ],
-                'quantity' => $pro->pro_quantity,
-            ];
-        }
-
-        // Apply discount as a negative line item if coupon is used
-        if ($coupon_amount > 0) {
-            $product[] = [
-                'price_data' => [
-                    'currency' => 'usd',
-                    'product_data' => ['name' => 'Coupon Discount'],
-                    'unit_amount' => -($coupon_amount * 100), // Negative discount amount in cents
-                ],
-                'quantity' => 1, // Single discount applied
-            ];
-        }
+        // Calculate the total amount after applying the coupon
+        $totalAmountAfterCoupon = ($data['grand_total']);
+        // ...
 
         // Create a new Stripe Checkout Session
         $session = \Stripe\Checkout\Session::create([
-            'shipping_options' => [
+            // 'shipping_address_collection' => ['allowed_countries' => ['US', 'CA']],
+            // 'shipping_options' => [
+            //     [
+            //         'shipping_rate_data' => [
+            //             'type' => 'fixed_amount',
+            //             'fixed_amount' => ['amount' => $data['ajax_delivery_charge'] * 100, 'currency' => 'usd'],
+            //             'display_name' => 'Cost of shipping',
+            //         ],
+            //     ],
+            // ],
+            'metadata' => ['order_id' => $order->order_id],
+            'line_items' => [
                 [
-                    'shipping_rate_data' => [
-                        'type' => 'fixed_amount',
-                        'fixed_amount' => ['amount' => $data['ajax_delivery_charge'] * 100, 'currency' => 'usd'],
-                        'display_name' => 'Cost of shipping',
+                    'price_data' => [
+                        'currency' => 'usd',
+                        'product_data' => ['name' => 'Your Product Amount'],
+                        'unit_amount' => $totalAmountAfterCoupon * 100, // Amount after applying the coupon
                     ],
+                    'quantity' => 1, // Adjust the quantity if necessary
                 ],
             ],
-            'metadata' => ['order_id' => $order->order_id],
-            'line_items' => $product, // Updated list with discount applied
+
+            'metadata' => [
+                'order_id' => $order->order_id,
+
+            ],
+
+            'payment_intent_data' => [
+                'metadata' => [
+                    'order_id' => $order->order_id,
+                ]
+            ],
+
             'mode' => 'payment',
             'automatic_tax' => ['enabled' => true], // Enables automatic tax calculation
             'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
