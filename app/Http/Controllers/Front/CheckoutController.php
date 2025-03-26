@@ -240,33 +240,37 @@ class CheckoutController extends Controller
 
         // Get coupon amount from session (ensure it's numeric)
         $coupon_amount = Session::get('CouponAmount', 0);
-
-        // Calculate the new total price after applying the coupon discount
-        $grand_total = $data['grand_total'] - $coupon_amount;
+        $grand_total = $data['grand_total'] - $coupon_amount; // Subtract coupon from total
 
         // Ensure grand total does not go below zero
         if ($grand_total < 0) {
             $grand_total = 0;
         }
 
-        // Stripe line items (products with adjusted price)
+        // Stripe line items (products)
         $product = [];
         $catProducts = Cart::with('product')->where(['session_id' => $session_id])->get();
 
-        // Calculate discount percentage (if using percentage-based coupon)
-        $discount_percentage = ($coupon_amount / $data['grand_total']) * 100;
-
         foreach ($catProducts as $pro) {
-            // Apply the same discount percentage to each product price
-            $discounted_price = $pro->pro_price - ($pro->pro_price * ($discount_percentage / 100));
-
             $product[] = [
                 'price_data' => [
                     'currency' => 'usd',
                     'product_data' => ['name' => $pro->pro_name],
-                    'unit_amount' => round($discounted_price * 100), // Convert to cents
+                    'unit_amount' => $pro->pro_price * 100, // Convert to cents
                 ],
                 'quantity' => $pro->pro_quantity,
+            ];
+        }
+
+        // Apply discount as a negative line item if coupon is used
+        if ($coupon_amount > 0) {
+            $product[] = [
+                'price_data' => [
+                    'currency' => 'usd',
+                    'product_data' => ['name' => 'Coupon Discount'],
+                    'unit_amount' => -($coupon_amount * 100), // Negative discount amount in cents
+                ],
+                'quantity' => 1, // Single discount applied
             ];
         }
 
@@ -282,7 +286,7 @@ class CheckoutController extends Controller
                 ],
             ],
             'metadata' => ['order_id' => $order->order_id],
-            'line_items' => $product, // Updated list with adjusted product prices
+            'line_items' => $product, // Updated list with discount applied
             'mode' => 'payment',
             'automatic_tax' => ['enabled' => true], // Enables automatic tax calculation
             'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
@@ -294,7 +298,6 @@ class CheckoutController extends Controller
 
         // Redirect the user to the Stripe Checkout page
         return redirect()->away($session->url);
-
 
     }
 
