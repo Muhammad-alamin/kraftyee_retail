@@ -456,7 +456,7 @@
                                             @foreach($userCart as $cartItem)
                                             <tr class="bb-no">
                                                 <td class="product-name">{{$cartItem->pro_name}}<i class="fas fa-times"></i><span class="product-quantity" >{{$cartItem->pro_quantity}}</span></td>
-                                                <td class="product-total">${{$cartItem->pro_price*$cartItem->pro_quantity}}</td>
+                                                <td class="product-total">${{number_format($cartItem->pro_price*$cartItem->pro_quantity, 2)}}</td>
                                             </tr>
                                             <?php $product_amount = $cartItem->pro_price*$cartItem->pro_quantity ?>
                                             <?php $total_amount = $total_amount + ($cartItem->pro_price*$cartItem->pro_quantity); ?>
@@ -467,7 +467,7 @@
                                             <tr class="bb-no">
                                                 <td class="product-name">Cupon Discount<i
                                                         class="fas fa-minus"></i></td>
-                                                <td class="product-total">$<?php echo Session::get('CouponAmount'); ?> </td>
+                                                <td class="product-total">$<?php echo number_format(Session::get('CouponAmount'),2); ?> </td>
                                             </tr>
                                             @else
                                             <tr class="bb-no">
@@ -481,7 +481,7 @@
                                                     <b>Subtotal</b>
                                                 </td>
                                                 <td>
-                                                    <b>${{$total = $total_amount - Session::get('CouponAmount')}}</b>
+                                                    <b>${{number_format($total = $total_amount - Session::get('CouponAmount'),2)}}</b>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -511,7 +511,7 @@
                                                     <b>Total</b>
                                                 </th>
                                                 <td>
-                                                    <b class="grand_total">${{$grand_total = $total + ($total < 39 ? 7.99 : 0)}}</b>
+                                                    <b class="grand_total">${{number_format($grand_total = $total + ($total < 39 ? 7.99 : 0) ,2)}}</b>
                                                 </td>
                                             </tr>
                                         </tfoot>

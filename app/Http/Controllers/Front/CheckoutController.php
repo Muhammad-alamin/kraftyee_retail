@@ -145,7 +145,7 @@ class CheckoutController extends Controller
         if ($request->payment_method != 'card') {
             $order->status = Order::STATUS_PROCESSING;
         }
-        
+
         $order->Save();
 
         $session_id = Session::get('session_id');
@@ -238,50 +238,63 @@ class CheckoutController extends Controller
 
         // stripe line items products fetch from loop
 
-        $product = [];
+        // Get coupon amount from session (ensure it's numeric)
+        $coupon_amount = Session::get('CouponAmount', 0);
 
+        // Calculate the new total price after applying the coupon discount
+        $grand_total = $data['grand_total'] - $coupon_amount;
+
+        // Ensure grand total does not go below zero
+        if ($grand_total < 0) {
+            $grand_total = 0;
+        }
+
+        // Stripe line items (products with adjusted price)
+        $product = [];
         $catProducts = Cart::with('product')->where(['session_id' => $session_id])->get();
 
+        // Calculate discount percentage (if using percentage-based coupon)
+        $discount_percentage = ($coupon_amount / $data['grand_total']) * 100;
+
         foreach ($catProducts as $pro) {
+            // Apply the same discount percentage to each product price
+            $discounted_price = $pro->pro_price - ($pro->pro_price * ($discount_percentage / 100));
+
             $product[] = [
                 'price_data' => [
                     'currency' => 'usd',
                     'product_data' => ['name' => $pro->pro_name],
-                    'unit_amount' => $pro->pro_price * 100,
+                    'unit_amount' => round($discounted_price * 100), // Convert to cents
                 ],
                 'quantity' => $pro->pro_quantity,
             ];
-
         }
 
-
         // Create a new Stripe Checkout Session
-        $session = \Stripe\Checkout\Session::create(
-            [
-                // 'shipping_address_collection' => ['allowed_countries' => ['US', 'CA',]],
-                'shipping_options' => [
-                    [
-                        'shipping_rate_data' => [
-                            'type' => 'fixed_amount',
-                            'fixed_amount' => ['amount' => $data['ajax_delivery_charge'] * 100, 'currency' => 'usd'],
-                            'display_name' => 'Cost of shipping',
-                        ],
+        $session = \Stripe\Checkout\Session::create([
+            'shipping_options' => [
+                [
+                    'shipping_rate_data' => [
+                        'type' => 'fixed_amount',
+                        'fixed_amount' => ['amount' => $data['ajax_delivery_charge'] * 100, 'currency' => 'usd'],
+                        'display_name' => 'Cost of shipping',
                     ],
                 ],
+            ],
+            'metadata' => ['order_id' => $order->order_id],
+            'line_items' => $product, // Updated list with adjusted product prices
+            'mode' => 'payment',
+            'automatic_tax' => ['enabled' => true], // Enables automatic tax calculation
+            'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => route('cancel'),
+        ]);
 
-                'metadata' => ['order_id' => $order->order_id],
-                'line_items' => [$product],
-                'mode' => 'payment',
-                'automatic_tax' => ['enabled' => true], // Enables automatic tax calculation
-                'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => route('cancel'),
-            ]
-        );
         // Store the session ID in Laravel session
         Session::put('stripe_session_id', $session->id);
 
         // Redirect the user to the Stripe Checkout page
         return redirect()->away($session->url);
+
 
     }
 
