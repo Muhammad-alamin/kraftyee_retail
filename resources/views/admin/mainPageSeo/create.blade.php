@@ -53,9 +53,23 @@
                                                     <div class="form-control-wrap">
                                                         <label for="mainpage_seo_description" class="form-label">Main Page SEO Description</label>
                                                         <textarea type="text" class="form-control" name="mainpage_seo_description" id="mainpage_seo_description"
-                                                            value="{{ old('mainpage_seo_description', $seoSettings->mainpage_seo_description) }}"
                                                             placeholder="Enter Main Page SEO Description">{{ old('mainpage_seo_description', $seoSettings->mainpage_seo_description) }}</textarea>
                                                         @error('mainpage_seo_description')
+                                                        <i class="text-danger">{{ $message }}</i>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                         <div class="row g-3 align-center">
+                                            <div class="col-lg-10">
+                                                <div class="form-group">
+                                                    <div class="form-control-wrap">
+                                                        <label for="welcome_text" class="form-label">Welcome Text</label>
+                                                        <input type="text" class="form-control" name="welcome_text" id="welcome_text"
+                                                            value="{{ old('welcome_text', $seoSettings->welcome_text) }}"
+                                                            placeholder="Enter Welcome Text">
+                                                        @error('welcome_text')
                                                         <i class="text-danger">{{ $message }}</i>
                                                         @enderror
                                                     </div>

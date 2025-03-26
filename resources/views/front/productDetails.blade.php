@@ -1,6 +1,22 @@
 @extends('front.layouts.master')
 @section('content')
 
+@section('title')
+    @if (isset($product->seo_title))
+        {{$product->seo_title}}
+    @endif
+@endsection
+@section('keywords')
+    @if (isset($product->seo_keywords))
+        {{$product->seo_keywords}}
+    @endif
+@endsection
+@section('description')
+    @if (isset($product->seo_description))
+        {{$product->seo_description}}
+    @endif
+@endsection
+
     <!-- Start of Main -->
     <main class="main mb-10 pb-1">
         <!-- Start of Breadcrumb -->
@@ -125,13 +141,13 @@
 
                                         <div class="product-price">
                                             @if($product->product_discount_price == null)
-                                                <ins class="new-price">$ {{number_format($product->product_regular_price + $product->processing_fee)}}</ins>
+                                                <ins class="new-price">$ {{number_format($product->product_regular_price + $product->processing_fee,2)}}</ins>
 
                                             @elseif(count($attribute_products) > 0)
                                                 <div id="getPrice" class="product-price" ><ins class="new-price">Please Select Varient</ins></div>
                                             @else
                                                 <ins class="new-price">$ {{number_format($product->product_discount_price)}}</ins>
-                                                <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee)}}</del>
+                                                <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee,2)}}</del>
                                             @endif
                                         </div>
 

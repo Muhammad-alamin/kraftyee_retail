@@ -42,7 +42,7 @@
                                         </tr>
                                         <tr>
                                             <th>Total amount : </th>
-                                            <td>{{ number_format($order->grand_total,2) }}</td>
+                                            <td>{{ number_format($order->product_price,2) }}</td>
                                         </tr>
                                         <tr>
                                             <th>Status : </th>

@@ -186,6 +186,10 @@
                                         <td>{{number_format($total_amount,2)}}</td>
                                     </tr>
                                     <tr>
+                                        <th>Tax:</th>
+                                        <td>{{number_format($orders->tax_amount,2)}}</td>
+                                    </tr>
+                                    <tr>
                                         <th>Shipping Charge:</th>
                                         <td>{{number_format($orders->delivery_charge,2)}}</td>
                                     </tr>
@@ -211,7 +215,7 @@
                                     </tr>
                                     <tr class="total">
                                         <th class="border-no">Total:</th>
-                                        <td class="border-no">{{number_format($total_amount - $orders->coupon_amount + $orders->delivery_charge,2)}}</td>
+                                        <td class="border-no">{{number_format($total_amount - $orders->coupon_amount + $orders->delivery_charge + $orders->tax_amount,2)}}</td>
                                     </tr>
                                     </tfoot>
                                 </table>

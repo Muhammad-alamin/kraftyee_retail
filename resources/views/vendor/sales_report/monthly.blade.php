@@ -114,7 +114,7 @@
                                                     <span>{{$order->status}}</span>
                                                 </td>
                                                 <td class="nk-tb-col tb-col-lg">
-                                                    <span class="tb-lead">{{number_format( $order->grand_total,2)}}<span class="dot dot-success d-md-none ml-1"></span></span>
+                                                    <span class="tb-lead">{{number_format( $order->product_price,2)}}<span class="dot dot-success d-md-none ml-1"></span></span>
                                                 </td>
                                                 <td class="nk-tb-col nk-tb-col-tools">
                                                     <ul class="nk-tb-actions gx-1">

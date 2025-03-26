@@ -36,6 +36,7 @@ class MainPageSeoController extends Controller
             'mainpage_seo_title' => 'required',
             'mainpage_seo_keywords' => 'required',
             'mainpage_seo_description' => 'required',
+            'welcome_text' => 'nullable|string', // Added welcome_text validation
         ]);
 
         HomePageSeo::create($request->all());
@@ -57,6 +58,7 @@ class MainPageSeoController extends Controller
             'mainpage_seo_title' => 'required',
             'mainpage_seo_keywords' => 'required',
             'mainpage_seo_description' => 'required',
+            'welcome_text' => 'nullable|string', // Added welcome_text validation
         ]);
 
         $seoSettings = HomePageSeo::findOrFail($id);

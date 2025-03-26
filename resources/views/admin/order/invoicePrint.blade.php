@@ -10,7 +10,7 @@
     <!-- Fav Icon  -->
     <link rel="shortcut icon" href="{{asset('assets/favicon.png')}}">
     <!-- Page Title  -->
-    <title>Invoice Print | Multi vendor E-commerce</title>
+    <title>Invoice Print | Kraftyee Online Ecommerce Marketplace</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('./assets/gc-css/dashlite.css?ver=2.2.0')}}">
     <link id="skin-default" rel="stylesheet" href="{{asset('./assets/gc-css/theme.css?ver=2.2.0')}}">
@@ -95,8 +95,13 @@
                         </tr>
                         <tr>
                             <td colspan="4"></td>
+                            <td colspan="1">Tax Amount</td>
+                            <td>{{number_format($invoices->tax_amount,2)}}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4"></td>
                             <td colspan="1">Grand Total</td>
-                            <td>{{number_format($total_amount - $invoices->coupon_amount + $invoices->delivery_charge)}}</td>
+                            <td>{{number_format($total_amount - $invoices->coupon_amount + $invoices->delivery_charge + $invoices->tax_amount ,2)}}</td>
                         </tr>
                         </tfoot>
                     </table>

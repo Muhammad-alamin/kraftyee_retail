@@ -212,7 +212,7 @@
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item --> --}}
 
-                    {{-- <li class="nk-menu-item has-sub">
+                    <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-wallet"></em></span>
                             <span class="nk-menu-text">Withdraw</span>
@@ -222,7 +222,7 @@
                                 <a href="{{route('withdraw.index')}}" class="nk-menu-link @if(request()->routeIs('withdraw.index'))  active @endif"><span class="nk-menu-text">Approved Withdraw</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
-                    </li><!-- .nk-menu-item --> --}}
+                    </li><!-- .nk-menu-item -->
 
 
                     {{-- <li class="nk-menu-item has-sub">

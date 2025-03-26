@@ -110,7 +110,7 @@
                                                 <td class="nk-tb-col">
                                                     <div class="user-card">
                                                         <div class="user-info">
-                                                            <span class="tb-lead">{{number_format( $order->grand_total,2)}}<span class="dot dot-success d-md-none ml-1"></span></span>
+                                                            <span class="tb-lead">{{number_format( $order->product_price,2)}}<span class="dot dot-success d-md-none ml-1"></span></span>
                                                         </div>
                                                     </div>
                                                 </td>

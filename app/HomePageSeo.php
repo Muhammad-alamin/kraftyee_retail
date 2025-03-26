@@ -10,5 +10,7 @@ class HomePageSeo extends Model
         'mainpage_seo_title',
         'mainpage_seo_keywords',
         'mainpage_seo_description',
+        'welcome_text', // Add 'welcome_text' to the fillable array
+
     ];
 }

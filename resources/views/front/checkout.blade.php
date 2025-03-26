@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-
+    <?php
+    $mainPageSeo = DB::table('home_page_seos')->first();
+?>
 
 <!-- Mirrored from portotheme.com/html/wolmart/checkout.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 15 Nov 2021 21:51:39 GMT -->
 <head>
@@ -9,8 +11,15 @@
 
     <title>Wolmart eCommmerce Marketplace HTML Template</title>
 
-    <meta name="keywords" content="Marketplace ecommerce responsive HTML5 Template" />
-    <meta name="description" content="Wolmart is powerful marketplace &amp; ecommerce responsive Html5 Template.">
+    @if (isset($mainPageSeo->mainpage_seo_keywords))
+        <meta name="keywords" content="{{$mainPageSeo->mainpage_seo_keywords}} @yield('keywords')">
+    @endif
+    @if (isset($mainPageSeo->mainpage_seo_description))
+        <meta name="description" content="{{$mainPageSeo->mainpage_seo_description}} @yield('description')">
+    @endif
+    @if (isset($mainPageSeo->mainpage_seo_title))
+        <title>{{$mainPageSeo->mainpage_seo_title}}. @yield('title')</title>
+    @endif
     <meta name="author" content="D-THEMES">
     <meta name="csrf-token" content="{{csrf_token()}}">
 

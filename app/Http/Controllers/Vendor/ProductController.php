@@ -29,23 +29,24 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $data ['products'] = DB::table('products')
-            ->join('categories','products.category_id', 'categories.id')
-            ->join('users','products.user_id', 'users.id')
-            ->select('categories.category_name','users.name','products.*')
-            ->orderBy('products.id','DESC')
+        $data['products'] = DB::table('products')
+            ->join('categories', 'products.category_id', 'categories.id')
+            ->join('users', 'products.user_id', 'users.id')
+            ->select('categories.category_name', 'users.name', 'products.*')
+            ->orderBy('products.id', 'DESC')
             ->get();
-        return view('vendor.product.index',$data);
+        return view('vendor.product.index', $data);
     }
 
-    public function details($id){
-        $data ['product'] = DB::table('products')
-            ->join('categories','products.category_id', 'categories.id')
-            ->join('users','products.user_id', 'users.id')
-            ->select('categories.category_name','users.name','products.*')
-            ->where('products.id',$id)
+    public function details($id)
+    {
+        $data['product'] = DB::table('products')
+            ->join('categories', 'products.category_id', 'categories.id')
+            ->join('users', 'products.user_id', 'users.id')
+            ->select('categories.category_name', 'users.name', 'products.*')
+            ->where('products.id', $id)
             ->first();
-        return view('vendor.product.details',$data);
+        return view('vendor.product.details', $data);
     }
 
     /**
@@ -56,9 +57,9 @@ class ProductController extends Controller
     public function create()
     {
         $data['categories'] = Category::all();
-        $data ['users'] = User::all();
-        $data ['brands'] = Brand::all();
-        return view('vendor.product.create',$data);
+        $data['users'] = User::all();
+        $data['brands'] = Brand::all();
+        return view('vendor.product.create', $data);
     }
 
 
@@ -70,86 +71,92 @@ class ProductController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-{
-    if (auth()->user()->demo_id == 1) {
-        session()->flash('error', 'Demo account are not change anything! thanks');
-        return redirect()->route('products.index');
-    }
-    else
     {
-        $request->validate([
-            'category_id' => 'required',
-            'product_name' => 'required',
-            'thumbnail_image' => 'mimes:jpeg,png,webp',
-            'product_regular_price' => 'required',
-            'product_quantity' => 'required',
-            'product_status' => 'required',
-            'hs_code' => 'required',
-            'shipping_price' => 'required',
-            'shipping_weight' => 'required',
-//            'video' => 'mimes:mp4,ogx,oga,ogv,ogg,webm',
-        ]);
+        if (auth()->user()->demo_id == 1) {
+            session()->flash('error', 'Demo account are not change anything! thanks');
+            return redirect()->route('products.index');
+        } else {
+            $request->validate([
+                'category_id' => 'required',
+                'product_name' => 'required',
+                'thumbnail_image' => 'mimes:jpeg,png,webp',
+                'product_regular_price' => 'required',
+                'product_quantity' => 'required',
+                'product_status' => 'required',
+                'hs_code' => 'required',
+                'shipping_price' => 'required',
+                'shipping_weight' => 'required',
+                //            'video' => 'mimes:mp4,ogx,oga,ogv,ogg,webm',
+            ]);
 
-        $data = new Product();
+            $data = new Product();
 
-        $data->category_id = $request->category_id;
-        $data->user_id = auth()->user()->id;
-        $data->sub_cat_id = $request->parent_sub_cat;
-        $data->child_sub_cat_id = $request->child_sub_cat;
-        $data->product_name = $request->product_name;
-        $data->product_description = $request->product_description;
-        $data->product_sku = $request->sku; // correct the form name here
-        $data->product_code = $request->product_code;
-        $data->hs_code = $request->hs_code;
-        $data->shipping_price = $request->shipping_price;
-        $data->shipping_weight = $request->shipping_weight;
-        $data->shipping_time = $request->shipping_time;
-        $data->product_regular_price = $request->product_regular_price;
-        $data->product_quantity = $request->product_quantity;
-        $data->product_status = $request->product_status;
-         $data->featured_products = $request->has('featured_product') ? 1 : 0;
-         $data->best_selling_products = $request->has('best_selling') ? 1 : 0;
-         $data->popular_products = $request->has('popular_product') ? 1 : 0;
-        $data->created_at = \Carbon\Carbon::now()->toDateTimeString();
+            $data->category_id = $request->category_id;
+            $data->user_id = auth()->user()->id;
+            $data->sub_cat_id = $request->parent_sub_cat;
+            $data->child_sub_cat_id = $request->child_sub_cat;
+            $data->product_name = $request->product_name;
+            $data->product_description = $request->product_description;
+            $data->product_sku = $request->sku; // correct the form name here
+            $data->product_code = $request->product_code;
+            $data->hs_code = $request->hs_code;
+            $data->shipping_price = $request->shipping_price;
+            $data->shipping_weight = $request->shipping_weight;
+            $data->shipping_time = $request->shipping_time;
+            $data->product_regular_price = $request->product_regular_price;
+            $data->product_quantity = $request->product_quantity;
+            $data->product_status = $request->product_status;
+            $data->featured_products = $request->has('featured_product') ? 1 : 0;
+            $data->best_selling_products = $request->has('best_selling') ? 1 : 0;
+            $data->popular_products = $request->has('popular_product') ? 1 : 0;
+            $data->created_at = \Carbon\Carbon::now()->toDateTimeString();
 
-        $getProduct=[];
-        if($request->hasFile('images'))
-        {
-            $products = $request->file('images');
-
-            foreach ( $products as $eachProduct) {
-                $path = 'images/products/';
-                $file_name = rand(0000,9999).'-'.$eachProduct->getClientOriginalName();
-                $eachProduct->move($path,$file_name);
-                //Image::make($eachProduct)->resize(500,370)->save($path.$file_name);
-
-                $getProduct[] = $file_name;
-
+            // Set SEO attributes
+            $data->seo_title = $request->seo_title;
+            $data->seo_description = $request->seo_description;
+            // Handle keywords if stored as an array
+            if ($request->has('seo_keywords')) {
+                $seoKeywords = json_encode($request->seo_keywords);
+                $data->seo_keywords = $seoKeywords;
             }
 
-            $singleProduct = json_encode($getProduct);
+            $getProduct = [];
+            if ($request->hasFile('images')) {
+                $products = $request->file('images');
 
-            $data->product_image = $singleProduct;
+                foreach ($products as $eachProduct) {
+                    $path = 'images/products/';
+                    $file_name = rand(0000, 9999) . '-' . $eachProduct->getClientOriginalName();
+                    $eachProduct->move($path, $file_name);
+                    //Image::make($eachProduct)->resize(500,370)->save($path.$file_name);
 
-        }
-        if ($request->hasFile('thumbnail_image')){
+                    $getProduct[] = $file_name;
 
-            $path = 'images/products/';
-            $img = $request->file('thumbnail_image');
-            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-            // Image::make($img)->resize(700, 650)->save(public_path('images/products/').$file_name);
-           $img->move($path,$file_name);
+                }
+
+                $singleProduct = json_encode($getProduct);
+
+                $data->product_image = $singleProduct;
+
+            }
+            if ($request->hasFile('thumbnail_image')) {
+
+                $path = 'images/products/';
+                $img = $request->file('thumbnail_image');
+                $file_name = rand(0000, 9999) . '-' . $img->getFilename() . '.' . $img->getClientOriginalExtension();
+                // Image::make($img)->resize(700, 650)->save(public_path('images/products/').$file_name);
+                $img->move($path, $file_name);
 
 
-            $data->product_thumbnail_image = $file_name;
+                $data->product_thumbnail_image = $file_name;
 
-        }
-        $data->Save();
+            }
+            $data->Save();
 
 
-        $d = $request->all();
-            foreach ($d['product_sku'] as $key=>$val){
-                if(!empty($val)){
+            $d = $request->all();
+            foreach ($d['product_sku'] as $key => $val) {
+                if (!empty($val)) {
 
                     $attribute = new Attributes();
                     $attribute->product_id = $data->id;
@@ -164,10 +171,10 @@ class ProductController extends Controller
 
             $adminEmail = User::where('role_as', 'admin')->value('email');
             Mail::to($adminEmail)->send(new VendorProductApprovalRequest(auth()->user(), $data));
-        session()->flash('error', 'Product submitted successfully. Please wait for admin approval.');
-        return redirect()->route('products.index');
+            session()->flash('error', 'Product submitted successfully. Please wait for admin approval.');
+            return redirect()->route('products.index');
+        }
     }
-}
 
     /**
      * Display the specified resource.
@@ -194,7 +201,7 @@ class ProductController extends Controller
         $parent_cat = ParentSubCategories::all();
         $child_cat = ChildSubCategories::all();
         $data['brands'] = Brand::all();
-        return view('vendor.product.edit',$data, compact('product', 'categories', 'parent_cat', 'child_cat'));
+        return view('vendor.product.edit', $data, compact('product', 'categories', 'parent_cat', 'child_cat'));
     }
 
 
@@ -210,9 +217,7 @@ class ProductController extends Controller
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('products.index');
-        }
-        else
-        {
+        } else {
             $request->validate([
                 'category_id' => 'required',
                 'product_name' => 'required',
@@ -242,45 +247,53 @@ class ProductController extends Controller
             $product->product_quantity = $request->product_quantity;
             $product->product_status = $request->product_status;
             $product->product_approval = 'Approved';
-             $product->featured_products = $request->has('featured_product') ? 1 : 0;
-             $product->best_selling_products = $request->has('best_selling') ? 1 : 0;
-             $product->popular_products = $request->has('popular_product') ? 1 : 0;
+            $product->featured_products = $request->has('featured_product') ? 1 : 0;
+            $product->best_selling_products = $request->has('best_selling') ? 1 : 0;
+            $product->popular_products = $request->has('popular_product') ? 1 : 0;
 
-            if ($request->hasFile('thumbnail_image')){
+            // Update SEO attributes
+            $product->seo_title = $request->seo_title;
+            $product->seo_description = $request->seo_description;
+            // Handle keywords if stored as an array
+            if ($request->has('seo_keywords')) {
+                $seoKeywords = json_encode($request->seo_keywords);
+                $product->seo_keywords = $seoKeywords;
+            } else {
+                $product->seo_keywords = null; // Set to null if not provided
+            }
+
+            if ($request->hasFile('thumbnail_image')) {
 
                 $path = 'images/products/';
                 $img = $request->file('thumbnail_image');
-                $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-                $img->move($path,$file_name);
+                $file_name = rand(0000, 9999) . '-' . $img->getFilename() . '.' . $img->getClientOriginalExtension();
+                $img->move($path, $file_name);
 
 
-                if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)){
+                if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)) {
                     unlink($product->product_thumbnail_image);
                 }
 
-                $product->product_thumbnail_image = $path .'/'. $file_name;
-
-
+                $product->product_thumbnail_image = $path . '/' . $file_name;
 
             }
 
-            $getProduct=[];
-            if($request->hasFile('images'))
-            {
+            $getProduct = [];
+            if ($request->hasFile('images')) {
                 $products = $request->file('images');
 
-                foreach ( $products as $eachProduct) {
+                foreach ($products as $eachProduct) {
                     $path = 'images/products/';
-                    $file_name = rand(0000,9999).'-'.$eachProduct->getClientOriginalName();
-                    $eachProduct->move($path,$file_name);
+                    $file_name = rand(0000, 9999) . '-' . $eachProduct->getClientOriginalName();
+                    $eachProduct->move($path, $file_name);
                     //Image::make($eachProduct)->resize(500,370)->save($path.$file_name);
 
                     $getProduct[] = $file_name;
                 }
                 $images = json_decode($product->product_image);
                 $path = 'images/products/';
-                if (isset($images)){
-                    foreach ($images as $eachImage){
+                if (isset($images)) {
+                    foreach ($images as $eachImage) {
                         unlink($path . $eachImage);
                     }
                 }
@@ -296,7 +309,7 @@ class ProductController extends Controller
             $d = $request->all();
             $attributes = Attributes::where('product_id', $id)->get();
 
-            if(isset($d['product_sku'])){
+            if (isset($d['product_sku'])) {
                 foreach ($d['product_sku'] as $key => $skuData) {
                     if (!empty($skuData)) {
                         if (isset($attributes[$key])) {
@@ -332,52 +345,52 @@ class ProductController extends Controller
 
     }
 
-    public function delete($id){
+    public function delete($id)
+    {
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('products.index');
-        }
-        else
-        {
+        } else {
 
             $product = Product::find($id);
 
-                $images = json_decode($product->product_image);
-                $path = 'images/products/';
+            $images = json_decode($product->product_image);
+            $path = 'images/products/';
 
-                foreach ($images as $eachImage) {
-                    unlink($path . $eachImage);
-                }
-                Product::destroy($id);
-                session()->flash('success', 'Product Deleted Successfully');
-                return redirect()->route('products.index');
+            foreach ($images as $eachImage) {
+                unlink($path . $eachImage);
+            }
+            Product::destroy($id);
+            session()->flash('success', 'Product Deleted Successfully');
+            return redirect()->route('products.index');
         }
     }
 
-    public function productList(){
-        $data ['products'] = DB::table('products')
-            ->join('categories','products.category_id', 'categories.id')
-            ->join('users','products.user_id', 'users.id')
-            ->join('brands','products.brand_id', 'brands.id')
-            ->select('categories.category_name','users.name','brands.brand_name','products.*')
-            ->orderBy('products.id','DESC')
+    public function productList()
+    {
+        $data['products'] = DB::table('products')
+            ->join('categories', 'products.category_id', 'categories.id')
+            ->join('users', 'products.user_id', 'users.id')
+            ->join('brands', 'products.brand_id', 'brands.id')
+            ->select('categories.category_name', 'users.name', 'brands.brand_name', 'products.*')
+            ->orderBy('products.id', 'DESC')
             ->get();
-        return view('vendor.stock.product',$data);
+        return view('vendor.stock.product', $data);
     }
 
-    public function stockEdit($id){
+    public function stockEdit($id)
+    {
         $product_id = Crypt::decryptString($id);
-        $data['product']= Product::find($product_id);
-        return view('vendor.stock.edit',$data);
+        $data['product'] = Product::find($product_id);
+        return view('vendor.stock.edit', $data);
     }
 
-    public function stockUpdate(Request $request, $id){
+    public function stockUpdate(Request $request, $id)
+    {
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('stock.product');
-        }
-        else
-        {
+        } else {
             $request->validate([
                 'product_quantity' => 'required',
             ]);

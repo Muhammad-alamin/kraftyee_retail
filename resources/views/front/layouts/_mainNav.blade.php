@@ -2,8 +2,13 @@
 <header class="header">
     <div class="header-top">
         <div class="container">
+            <?php
+                $mainPageSeo = DB::table('home_page_seos')->first();
+            ?>
             <div class="header-left">
-                <p class="welcome-msg">Welcome to Kraftyee E-commerce!</p>
+                @if (isset($mainPageSeo->welcome_text))
+                    <p class="welcome-msg">{{$mainPageSeo->welcome_text}}</p>
+                @endif
             </div>
             <div class="header-right">
                 <!-- End of DropDown Menu -->

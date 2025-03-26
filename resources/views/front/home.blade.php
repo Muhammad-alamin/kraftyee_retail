@@ -353,10 +353,10 @@
                                                 </div>
                                                 <div class="product-price">
                                                     @if($product->product_discount_price == null)
-                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price + $product->processing_fee) }}</ins>
+                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price + $product->processing_fee,2) }}</ins>
                                                     @else
-                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price )}}</ins>
-                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee)}}</del>
+                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price,2 )}}</ins>
+                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee,2)}}</del>
                                                     @endif
                                                 </div>
 
@@ -485,10 +485,10 @@
                                                 </div>
                                                 <div class="product-price">
                                                     @if($product->product_discount_price == null)
-                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price  + $product->processing_fee) }}</ins>
+                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price  + $product->processing_fee,2) }}</ins>
                                                     @else
-                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price )}}</ins>
-                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee)}}</del>
+                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price,2 )}}</ins>
+                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee,2)}}</del>
                                                     @endif
                                                 </div>
 
@@ -617,10 +617,10 @@
                                                 </div>
                                                 <div class="product-price">
                                                     @if($product->product_discount_price == null)
-                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price  + $product->processing_fee) }}</ins>
+                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price  + $product->processing_fee,2) }}</ins>
                                                     @else
-                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price )}}</ins>
-                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee)}}</del>
+                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price,2 )}}</ins>
+                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee,2)}}</del>
                                                     @endif
                                                 </div>
                                             </div>
@@ -778,10 +778,10 @@
                                                 </div>
                                                 <div class="product-price">
                                                     @if($product->product_discount_price == null)
-                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price + $product->processing_fee) }}</ins>
+                                                        <ins class="new-price">$ {{ number_format($product->product_regular_price + $product->processing_fee,2) }}</ins>
                                                     @else
-                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price )}}</ins>
-                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee)}}</del>
+                                                        <ins class="new-price">$ {{ number_format($product->product_discount_price,2 )}}</ins>
+                                                        <del class="old-price">$ {{number_format($product->product_regular_price + $product->processing_fee,2)}}</del>
                                                     @endif
                                                 </div>
 

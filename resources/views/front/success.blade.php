@@ -25,8 +25,12 @@
                     <strong>{{Session::get('date')}}</strong>
                 </li>
                 <li>
-                    <label>Total</label>
-                    <strong>{{number_format(Session::get('grand_total'))}}</strong>
+                    <label>Tax</label>
+                    <strong>${{ number_format(Session::get('tax_amount'), 2) }}</strong>
+                </li>
+                <li>
+                    <label>Grand Total</label>
+                    <strong>${{ number_format(Session::get('grand_total') + Session::get('tax_amount'), 2) }}</strong>
                 </li>
                 <li>
                     <label>Payment method</label>
@@ -51,5 +55,6 @@ Session::forget('status');
 Session::forget('date');
 Session::forget('grand_total');
 Session::forget('payment_method');
+Session::forget('tax_amount');
 
 ?>

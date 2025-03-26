@@ -275,6 +275,123 @@
                                 </div>
                                 <br>
                                 <br>
+                                <div class="">
+                                    <div class="card-inner">
+                                        <div class="card-head">
+                                            <h3 class="nk-block-title page-title">Product Seo</h3>
+                                        </div>
+                                        <br>
+                                        <div class="row g-4">
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    <div class="form-control-wrap">
+                                                        <label for="seo_title" class="form-label">SEO Title</label>
+                                                        <input type="text" class="form-control" name="seo_title" id="seo_title" value="{{ old('seo_title') }}" placeholder="Enter SEO title">
+                                                        @error('seo_title')<i class="text-danger">{{$message}}</i>@enderror
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    <div class="form-control-wrap">
+                                                        <label for="seo_keywords" class="form-label">Seo Keywords</label>
+                                                        <div id="keywords-container">
+                                                            <input type="text" class="keyword-input" id="seo_keywords" placeholder="Enter Seo Keywords">
+                                                        </div>
+                                                        @error('seo_keywords')<i class="text-danger">{{$message}}</i>@enderror
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <style>
+                                                .keyword-input {
+                                                    border: 1px solid #ccc; /* add border */
+                                                    border-radius: 5px; /* add border radius */
+                                                    outline: none;
+                                                    background: #ffffff;
+                                                    width: calc(100% - 20px);
+                                                    padding: 5px;
+                                                    margin-bottom: 10px;
+                                                }
+
+                                                .keyword-item {
+                                                    display: inline-block;
+                                                    background-color: #f0f0f0;
+                                                    padding: 5px 10px;
+                                                    margin-right: 5px;
+                                                    margin-bottom: 5px;
+                                                    border-radius: 5px;
+                                                }
+
+                                                .keyword-remove {
+                                                    cursor: pointer;
+                                                    margin-left: 5px;
+                                                }
+
+                                                .keyword-container {
+                                                    display: flex;
+                                                    flex-wrap: wrap;
+                                                    align-items: center;
+                                                }
+                                                </style>
+
+                                                <script>
+                                                    // Function to add keyword
+                                                    function addKeyword(keyword) {
+                                                        if (keyword.trim() !== '') {
+                                                            var keywordContainer = document.getElementById('keywords-container');
+                                                            var keywordItem = document.createElement('div');
+                                                            keywordItem.classList.add('keyword-item');
+                                                            keywordItem.textContent = keyword;
+
+                                                            var hiddenInput = document.createElement('input');
+                                                            hiddenInput.type = 'hidden';
+                                                            hiddenInput.name = 'seo_keywords[]'; // Use array notation for multiple keywords
+                                                            hiddenInput.value = keyword; // Set the value of hidden input to the keyword
+
+                                                            var keywordRemove = document.createElement('span');
+                                                            keywordRemove.classList.add('keyword-remove');
+                                                            keywordRemove.textContent = 'x';
+                                                            keywordRemove.addEventListener('click', function() {
+                                                                keywordItem.remove();
+                                                            });
+
+                                                            keywordItem.appendChild(hiddenInput);
+                                                            keywordItem.appendChild(keywordRemove);
+                                                            keywordContainer.appendChild(keywordItem);
+                                                        }
+                                                    }
+
+                                                    // Add event listener to input for adding keywords
+                                                    document.getElementById('seo_keywords').addEventListener('keypress', function(event) {
+                                                        if (event.key === 'Enter') {
+                                                            event.preventDefault();
+                                                            addKeyword(event.target.value);
+                                                            event.target.value = '';
+                                                        }
+                                                    });
+
+                                                    // Populate existing keywords when page loads
+                                                    window.addEventListener('DOMContentLoaded', function() {
+                                                        var existingKeywords = {!! json_encode(old('seo_keywords', [])) !!};
+                                                        existingKeywords.forEach(function(keyword) {
+                                                            addKeyword(keyword);
+                                                        });
+                                                    });
+                                                </script>
+
+                                            <div class="col-lg-12">
+                                                <div class="form-group">
+                                                    <div class="form-control-wrap">
+                                                        <label for="seo_description" class="form-label">SEO Description</label>
+                                                        <textarea class="form-control no-resize" name="seo_description" id="seo_description" placeholder="Enter SEO description">{{ old('seo_description') }}</textarea>
+                                                        @error('seo_description')<i class="text-danger">{{$message}}</i>@enderror
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div><!-- card -->
+                                <br>
                                 <div class="profile-ud wider">
                                     <div class="form-group mt-2">
                                         <button type="submit" class="btn btn-lg btn-primary">Submit</button>

@@ -47,7 +47,7 @@
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
                                                         <span class="profile-ud-label">Total amount</span>
-                                                        <span class="profile-ud-value">{{ number_format($order->grand_total,2) }}</span>
+                                                        <span class="profile-ud-value">{{ number_format($order->product_price,2) }}</span>
                                                     </div>
                                                 </div>
                                                 <div class="profile-ud-item">

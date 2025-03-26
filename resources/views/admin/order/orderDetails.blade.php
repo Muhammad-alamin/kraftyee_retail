@@ -83,6 +83,12 @@
                                                 </div>
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
+                                                        <span class="profile-ud-label">Tax Amount</span>
+                                                        <span class="profile-ud-value">{{ number_format($order->tax_amount,2) }}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="profile-ud-item">
+                                                    <div class="profile-ud wider">
                                                         <span class="profile-ud-label">Status</span>
                                                         <span class="profile-ud-value">{{$order->status}}</span>
                                                     </div>
