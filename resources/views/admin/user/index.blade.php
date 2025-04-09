@@ -40,6 +40,7 @@
                                             <th class="nk-tb-col"><span class="sub-text">Name</span></th>
                                             <th class="nk-tb-col tb-col-md"><span class="sub-text">Email</span></th>
                                             <th class="nk-tb-col tb-col-md"><span class="sub-text">Phone</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">GST Number</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Status</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                         </tr>
@@ -59,6 +60,9 @@
                                             </td>
                                             <td class="nk-tb-col tb-col-md">
                                                 <span>{{$vendorList->mobile}}</span>
+                                            </td>
+                                            <td class="nk-tb-col tb-col-md">
+                                                <span>{{$vendorList->gst_number}}</span>
                                             </td>
                                             <td class="nk-tb-col tb-col-mb">
                                                 @if($vendorList->status == 'Active')
