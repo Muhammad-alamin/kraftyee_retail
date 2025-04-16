@@ -81,6 +81,12 @@
                                                         <span class="profile-ud-value">{{$product->product_buying_date}}</span>
                                                     </div>
                                                 </div>
+                                                <div class="profile-ud-item " >
+                                                    <div class="profile-ud wider">
+                                                        <span class="profile-ud-label">Product shipping weight</span>
+                                                        <span class="profile-ud-value">{{$product->shipping_weight}}</span>
+                                                    </div>
+                                                </div>
 
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
