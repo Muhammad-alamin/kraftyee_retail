@@ -101,11 +101,13 @@
                                                     <div class="profile-ud wider">
                                                         <span class="profile-ud-label">Product image</span>
                                                         @php($images = json_decode($product->product_image))
-                                                        @foreach($images as $eachimage)
+                                                        @if (isset($images))
+                                                            @foreach($images as $eachimage)
 
                                                             <img src="{{asset('images/products/'.$eachimage)}}" class="img-fluid " alt="" style="height: 40px; width: 40px;  margin-left: 3px">
 
-                                                        @endforeach
+                                                            @endforeach
+                                                        @endif
                                                     </div>
                                                 </div>
                                                 <div class="profile-ud-item">
