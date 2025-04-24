@@ -71,7 +71,7 @@
                                 <!-- Start of Collapsible Widget -->
                                 <form action="{{route('front.shop')}}" method="GET" enctype="multipart/form-data">
                                     <div class="widget widget-collapsible ">
-                                        <h3 class="widget-title"><span>Brand</span></h3>
+                                        <h3 class="widget-title"><span>Vendor</span></h3>
                                         <div class="widget-body">
                                             <span>Filter: </span>
                                             <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px"> Filter </button>

@@ -256,7 +256,7 @@ class HomeController extends Controller
            }
 //           $products = $products->paginate(12);
            $categories = Category::orderBy('id', 'desc')->get();
-       $brand =  User::orderBy('id', 'desc')->get();
+       $brand =  User::where('role_as','=','vendor')->orderBy('id', 'desc')->get();
        return view('front.product',compact('products', 'categories'))->with('brand',$brand);
 
     }
@@ -319,7 +319,7 @@ class HomeController extends Controller
         }
 //        $products = $products->paginate(12);
         $categories = Category::orderBy('id', 'desc')->get();
-        $brand =  User::orderBy('id', 'desc')->get();
+        $brand =  User::where('role_as','=','vendor')->orderBy('id', 'desc')->get();
         return view('front.product',$data,compact('products','categories'))->with('brand',$brand);
 
     }
