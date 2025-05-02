@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Stripe\Stripe;
 use Stripe\Checkout\Session as StripeSession;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderPlacedMail;
 
 class CheckoutController extends Controller
 {
@@ -50,7 +52,7 @@ class CheckoutController extends Controller
         }
     }
 
-        public function store(Request $request)
+    public function store(Request $request)
     {
         //        $request->validate([
 //            'billing_name' => 'required',
@@ -69,14 +71,14 @@ class CheckoutController extends Controller
 //            'shipping_zip' => 'required',
 //        ]);
 
-            $data = $request->all();
+        $data = $request->all();
         $user_email = Auth::user()->email;
         //        echo "<pre>";print_r($data);die;
 
 
-            $billingAddress = new BillingAddress();
+        $billingAddress = new BillingAddress();
 
-            $billingAddress->user_id = Auth::user()->id;
+        $billingAddress->user_id = Auth::user()->id;
         $billingAddress->name = $request->billing_name;
         $billingAddress->email = $request->billing_email;
         $billingAddress->mobile = $request->billing_mobile;
@@ -86,7 +88,7 @@ class CheckoutController extends Controller
         $billingAddress->zip = $request->billing_zip;
         $billingAddress->save();
 
-            $shippingAddress = new ShippingAddress();
+        $shippingAddress = new ShippingAddress();
         $shippingAddress->user_id = Auth::user()->id;
         $shippingAddress->shipping_name = $request->shipping_name;
         $shippingAddress->shipping_country = $request->shipping_country;
@@ -98,7 +100,7 @@ class CheckoutController extends Controller
         $shippingAddress->shipping_notes = $request->shipping_notes;
         $shippingAddress->save();
 
-            $user_id = Auth::user()->id;
+        $user_id = Auth::user()->id;
         $user_email = Auth::user()->email;
         $fetchVendorId = Product::where('id', $data['pro_id'])->first();
         $vendor_id = User::where('id', $fetchVendorId->user_id)->first();
@@ -115,9 +117,9 @@ class CheckoutController extends Controller
             $coupon_amount = Session::get('CouponAmount');
         }
 
-            $main_total = $data['grand_total'];
+        $main_total = $data['grand_total'];
 
-            // echo "<pre>";print_r($data);
+        // echo "<pre>";print_r($data);
         $order = new Order();
         $order->order_id = 'O-' . time();
         $order->user_id = $user_id;
@@ -147,13 +149,13 @@ class CheckoutController extends Controller
             $order->status = Order::STATUS_PROCESSING;
         }
 
-            $order->Save();
+        $order->Save();
 
-            $session_id = Session::get('session_id');
+        $session_id = Session::get('session_id');
 
-            $catProducts = Cart::with('product')->where(['session_id' => $session_id])->get();
+        $catProducts = Cart::with('product')->where(['session_id' => $session_id])->get();
 
-            foreach ($catProducts as $pro) {
+        foreach ($catProducts as $pro) {
             $cartPro = new OrderDetails();
             $cartPro->order_id = $order->id;
             $cartPro->user_id = $user_id;
@@ -170,7 +172,7 @@ class CheckoutController extends Controller
             $cartPro->vendor_profit = ($pro->pro_quantity * $pro->pro_price) * $pro->bran_commission_percentage / 100;
             $cartPro->save();
 
-                if (isset($pro->pro_size)) {
+            if (isset($pro->pro_size)) {
                 DB::table('attributes')->where('product_id', $pro->pro_id)
                     ->where('attributes_size', $pro->pro_size)
                     ->update(['attributes_stock' => DB::raw('attributes_stock -' . $pro->pro_quantity)]);
@@ -179,7 +181,7 @@ class CheckoutController extends Controller
                     ->update(['product_quantity' => DB::raw('product_quantity -' . $pro->pro_quantity)]);
             }
 
-                $vendor_profit = new VendorProfit();
+            $vendor_profit = new VendorProfit();
             $vendor_profit->brand_id = $pro->product->brand_id;
             $vendor_profit->vendor_id = $vendor_id->user_id;
             $vendor_profit->order_id = $order->id;
@@ -188,9 +190,9 @@ class CheckoutController extends Controller
             $vendor_profit->save();
         }
 
-            // $commission = OrderDetails::with('brandCommission')->get();
+        // $commission = OrderDetails::with('brandCommission')->get();
 
-            // foreach($catProducts as $pro){
+        // foreach($catProducts as $pro){
         //     $cartPro = new VendorProfit();
         //     $cartPro->order_id = $order->id;
         //     $cartPro->user_id = $user_id;
@@ -199,11 +201,11 @@ class CheckoutController extends Controller
         //     $cartPro->product_qty = $pro->pro_quantity;
         //     $cartPro->save();
 
-            // }
+        // }
 
-            $billingAddress = new BillingAddress();
+        $billingAddress = new BillingAddress();
 
-            $billingAddress->user_id = Auth::user()->id;
+        $billingAddress->user_id = Auth::user()->id;
         $billingAddress->order_id = $order->id;
         $billingAddress->name = $request->billing_name;
         $billingAddress->email = $request->billing_email;
@@ -214,7 +216,7 @@ class CheckoutController extends Controller
         $billingAddress->zip = $request->billing_zip;
         $billingAddress->save();
 
-            $shippingAddress = new ShippingAddress();
+        $shippingAddress = new ShippingAddress();
         $shippingAddress->user_id = Auth::user()->id;
         $shippingAddress->order_id = $order->id;
         $shippingAddress->shipping_name = $request->shipping_name;
@@ -228,22 +230,22 @@ class CheckoutController extends Controller
         $shippingAddress->save();
 
 
-            Session::put('order_id', $order->order_id);
+        Session::put('order_id', $order->order_id);
         Session::put('status', $order->status);
         Session::put('date', date('d/m/Y'));
         Session::put('grand_total', $data['grand_total']);
         Session::put('payment_method', 'card');
         Session::forget('session_id');
 
-            // Set your Stripe API key
+        // Set your Stripe API key
         Stripe::setApiKey(config('services.stripe.secret'));
         $encryptedOrderId = encrypt($order->id); // Encrypt the order ID
 
-            // Calculate the total amount after applying the coupon
+        // Calculate the total amount after applying the coupon
         $totalAmountAfterCoupon = ($data['grand_total']);
         // ...
 
-            // Create a new Stripe Checkout Session
+        // Create a new Stripe Checkout Session
         $session = \Stripe\Checkout\Session::create([
             // 'shipping_address_collection' => ['allowed_countries' => ['US', 'CA']],
             // 'shipping_options' => [
@@ -267,75 +269,83 @@ class CheckoutController extends Controller
                 ],
             ],
 
-                'metadata' => [
+            'metadata' => [
                 'order_id' => $order->order_id,
 
-                ],
+            ],
 
-                'payment_intent_data' => [
+            'payment_intent_data' => [
                 'metadata' => [
                     'order_id' => $order->order_id,
                 ]
             ],
 
-                'mode' => 'payment',
+            'mode' => 'payment',
             'automatic_tax' => ['enabled' => true], // Enables automatic tax calculation
             'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('cancel'),
         ]);
 
-            // Store the session ID in Laravel session
+        // Store the session ID in Laravel session
         Session::put('stripe_session_id', $session->id);
 
-            // Redirect the user to the Stripe Checkout page
+        // Redirect the user to the Stripe Checkout page
         return redirect()->away($session->url);
 
-        }
+    }
 
-        public function success(Request $request)
+    public function success(Request $request)
     {
         // Get Stripe session ID from the query string
         $session_id = $request->query('session_id');
 
-            if (!$session_id) {
+        if (!$session_id) {
             return redirect()->route('home')->with('error', 'Stripe session ID not found.');
         }
 
-            // Retrieve the latest order
+        // Retrieve the latest order
         $order = Order::where('user_id', Auth::id())->latest()->first();
 
-            if (!$order) {
+        if (!$order) {
             return redirect()->route('home')->with('error', 'Order not found.');
         }
 
-            // Fetch Stripe session details using API
+        // Fetch Stripe session details using API
         \Stripe\Stripe::setApiKey(config('services.stripe.secret'));
 
-            try {
+        try {
             $session = \Stripe\Checkout\Session::retrieve($session_id);
         } catch (\Exception $e) {
             return redirect()->route('home')->with('error', 'Invalid Stripe session.');
         }
 
-            // Get Stripe Tax Amount
+        // Get Stripe Tax Amount
         $tax_amount = 0;
         if (!empty($session->total_details) && !empty($session->total_details->amount_tax)) {
             $tax_amount = $session->total_details->amount_tax / 100; // Convert cents to dollars
         }
 
-            // Update Order with Tax Amount
+        // Update Order with Tax Amount
         $order->tax_amount = $tax_amount;
         $order->grand_total += $tax_amount;
         $order->save();
 
-            // 🟢 Store values in the session for the success page
+        // 🟢 Store values in the session for the success page
         Session::put('tax_amount', $tax_amount);
 
-            return view('front.success');
+        // ✅ Send Thank You Email to Customer
+        try {
+            Mail::to($order->user_email)->send(new OrderPlacedMail($order));
+        } catch (\Exception $e) {
+            \Log::error('Failed to send order confirmation email: ' . $e->getMessage());
+            // Optionally: notify admin or fallback logic
+        }
+
+        return view('front.success');
     }
 
 
-//     public function store(Request $request)
+    //     public function store(Request $request)
 //     {
 //         // Validation (can be re-enabled, but consider JavaScript validation for better UX)
 //         // $request->validate([
@@ -348,11 +358,11 @@ class CheckoutController extends Controller
 //         //     'billing_zip' => 'required',
 //         // ]);
 
-//         $data = $request->all();
+    //         $data = $request->all();
 //         $user_id = Auth::id(); // Use Auth::id() directly
 //         $user_email = Auth::user()->email;
 
-//         // Fetch Vendor ID (improve efficiency if possible)
+    //         // Fetch Vendor ID (improve efficiency if possible)
 //         $product = Product::find($data['pro_id']);  // Use find() for ID-based lookup
 //         if (!$product) {
 //             return back()->with('error', 'Product not found.'); // Handle product not found
@@ -363,13 +373,13 @@ class CheckoutController extends Controller
 //         }
 //         $vendor_id = $vendor->id;
 
-//         // Get or set coupon information
+    //         // Get or set coupon information
 //         $coupon_code = Session::get('CouponCode', 'Not Used');
 //         $coupon_amount = Session::get('CouponAmount', 0); // Default to 0 if not set
 
-//         $main_total = $data['grand_total']; // Consider using type casting: (float)$data['grand_total']
+    //         $main_total = $data['grand_total']; // Consider using type casting: (float)$data['grand_total']
 
-//         // Create Order
+    //         // Create Order
 //         $order = new Order();
 //         $order->order_id = 'O-' . time(); // Use a more robust order ID generator
 //         $order->user_id = $user_id;
@@ -378,7 +388,7 @@ class CheckoutController extends Controller
 //         $order->invoice_id = time(); // Improve invoice ID generation if needed
 //         $order->user_email = $user_email;
 
-//         // Temporarily store billing address details in order for use before Stripe success
+    //         // Temporarily store billing address details in order for use before Stripe success
 //         $order->full_name = $request->billing_name; //billing name here
 //         $order->address = $request->billing_address; //billing address here
 //         $order->city = $request->billing_city; //billing city here
@@ -397,15 +407,15 @@ class CheckoutController extends Controller
 //         $order->order_month = date('F');
 //         $order->order_year = date('Y');
 
-//         // Set status based on payment method
+    //         // Set status based on payment method
 //         $order->status = ($request->payment_method != 'card') ? Order::STATUS_PROCESSING : Order::STATUS_PENDING; // Use a constant
 
-//         $order->save();
+    //         $order->save();
 
-//         $session_id = Session::get('session_id');
+    //         $session_id = Session::get('session_id');
 //         $cartProducts = Cart::with('product')->where(['session_id' => $session_id])->get();
 
-//         foreach ($cartProducts as $pro) {
+    //         foreach ($cartProducts as $pro) {
 //             $cartPro = new OrderDetails();
 //             $cartPro->order_id = $order->id;
 //             $cartPro->user_id = $user_id;
@@ -422,7 +432,7 @@ class CheckoutController extends Controller
 //             $cartPro->vendor_profit = ($pro->pro_quantity * $pro->pro_price) * $pro->bran_commission_percentage / 100;
 //             $cartPro->save();
 
-//             // Update stock (refactor into a service or repository if complex)
+    //             // Update stock (refactor into a service or repository if complex)
 //             if (isset($pro->pro_size)) {
 //                 DB::table('attributes')
 //                     ->where('product_id', $pro->pro_id)
@@ -434,7 +444,7 @@ class CheckoutController extends Controller
 //                     ->update(['product_quantity' => DB::raw('product_quantity - ' . $pro->pro_quantity)]);
 //             }
 
-//             // Create Vendor Profit
+    //             // Create Vendor Profit
 //             $vendor_profit = new VendorProfit();
 //             $vendor_profit->brand_id = $pro->product->brand_id;
 //             $vendor_profit->vendor_id = $vendor_id;
@@ -444,7 +454,7 @@ class CheckoutController extends Controller
 //             $vendor_profit->save();
 //         }
 
-//         // Create Billing Address
+    //         // Create Billing Address
 //         $billingAddress = new BillingAddress();
 //         $billingAddress->user_id = $user_id;
 //         $billingAddress->order_id = $order->id;
@@ -457,16 +467,16 @@ class CheckoutController extends Controller
 //         $billingAddress->zip = $request->billing_zip;
 //         $billingAddress->save();
 
-//         // Forget session ID
+    //         // Forget session ID
 //         Session::forget('session_id');
 
-//         // Stripe Configuration
+    //         // Stripe Configuration
 //         Stripe::setApiKey(config('services.stripe.secret'));
 
-//         // Calculate total amount (ensure correct type)
+    //         // Calculate total amount (ensure correct type)
 //         $totalAmountAfterCoupon = (float) $data['grand_total'];
 
-//         // Create Stripe Checkout Session
+    //         // Create Stripe Checkout Session
 //         try {
 //             $session = StripeSession::create([
 //                 'shipping_address_collection' => ['allowed_countries' => ['US', 'CA']], // Example countries, make configurable
@@ -492,41 +502,41 @@ class CheckoutController extends Controller
 //                 ],
 //             ]);
 
-//             // Store Stripe session ID
+    //             // Store Stripe session ID
 //             Session::put('stripe_session_id', $session->id);
 
-//             // Redirect to Stripe Checkout
+    //             // Redirect to Stripe Checkout
 //             return redirect()->away($session->url);
 
-//         } catch (\Exception $e) {
+    //         } catch (\Exception $e) {
 //             // Handle Stripe exception
 //             \Log::error('Stripe Checkout Error: ' . $e->getMessage());
 //             return back()->with('error', 'Payment processing failed. Please try again.');
 //         }
 //     }
 
-//     public function success(Request $request)
+    //     public function success(Request $request)
 //     {
 //         $session_id = $request->query('session_id');
 
-//         if (!$session_id) {
+    //         if (!$session_id) {
 //             return 'Stripe session ID not found.';
 //         }
 
-//         // // Retrieve the latest order for the current user that is pending
+    //         // // Retrieve the latest order for the current user that is pending
 //         // $order = Order::where('user_id', Auth::id())
 //         //     ->where('status', Order::STATUS_PENDING) //Ensure only the last pending order is retrieved
 //         //     ->latest()
 //         //     ->first();
 //         //     dd($order);
 
-//         // if (!$order) {
+    //         // if (!$order) {
 //         //     return 'Order not found.';
 //         // }
 
-//         Stripe::setApiKey(config('services.stripe.secret'));
+    //         Stripe::setApiKey(config('services.stripe.secret'));
 
-//         try {
+    //         try {
 //             $session = StripeSession::retrieve($session_id);
 // dd($session);
 //             // Verify payment status before proceeding
@@ -534,30 +544,30 @@ class CheckoutController extends Controller
 //                 return 'Payment was not successful.';
 //             }
 
-//             $tax_amount = 0;
+    //             $tax_amount = 0;
 //             if (!empty($session->total_details) && !empty($session->total_details->amount_tax)) {
 //                 $tax_amount = $session->total_details->amount_tax / 100;
 //             }
 
-//             $order->tax_amount = $tax_amount;
+    //             $order->tax_amount = $tax_amount;
 //             $order->grand_total += $tax_amount;
 //             $order->status = Order::STATUS_COMPLETED;  // Update order status
 //             $order->save();
 
-//             Session::put('tax_amount', $tax_amount);
+    //             Session::put('tax_amount', $tax_amount);
 
-//             // Extract shipping details from the Stripe Session
+    //             // Extract shipping details from the Stripe Session
 //             if (isset($session->shipping_details)) {
 //                 $shippingDetails = $session->shipping_details;
 
-//                 // Find existing shipping address for the user, or create a new one
+    //                 // Find existing shipping address for the user, or create a new one
 //                 $shippingAddress = ShippingAddress::where('user_id', Auth::id())->first(); //Find the existing shipping address
 
-//                 if (!$shippingAddress) {
+    //                 if (!$shippingAddress) {
 //                     $shippingAddress = new ShippingAddress(); // if the shipping address doesn't exist then create one
 //                 }
 
-//                 $shippingAddress->user_id = Auth::user()->id;
+    //                 $shippingAddress->user_id = Auth::user()->id;
 //                 $shippingAddress->order_id = $order->id;  // Link to the order
 //                 $shippingAddress->shipping_name = $shippingDetails->name;
 //                 $shippingAddress->shipping_country = $shippingDetails->address->country;
@@ -566,20 +576,20 @@ class CheckoutController extends Controller
 //                 $shippingAddress->shipping_state = $shippingDetails->address->state;
 //                 $shippingAddress->shipping_zip = $shippingDetails->address->postal_code;
 
-//                 $shippingAddress->shipping_mobile = $order->phone; //billing phone will be updated in shipping phone
+    //                 $shippingAddress->shipping_mobile = $order->phone; //billing phone will be updated in shipping phone
 //                 $shippingAddress->shipping_notes = $order->notes; //billing notes will be updated in shipping notes
 //                 $shippingAddress->save();
 //             }
 //             // Store values in the session for the success page
 
-//             Session::put('order_id', $order->order_id);
+    //             Session::put('order_id', $order->order_id);
 //             Session::put('status', $order->status);
 //             Session::put('date', date('d/m/Y'));
 //             Session::put('grand_total', $order->grand_total);
 //             Session::put('payment_method', 'card');
 //             return view('front.success');
 
-//         } catch (\Exception $e) {
+    //         } catch (\Exception $e) {
 //             \Log::error('Stripe Session Retrieval Error: ' . $e->getMessage());
 //             $order->status = Order::STATUS_FAILED; // Set order to failed status
 //             $order->save();
