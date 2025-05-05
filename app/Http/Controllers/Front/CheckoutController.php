@@ -23,6 +23,7 @@ use Stripe\Stripe;
 use Stripe\Checkout\Session as StripeSession;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\OrderPlacedMail;
+use App\Mail\VendorOrderNotificationMail;
 
 class CheckoutController extends Controller
 {
@@ -303,7 +304,7 @@ class CheckoutController extends Controller
             return redirect()->route('home')->with('error', 'Stripe session ID not found.');
         }
 
-        // Retrieve the latest order
+        // Retrieve the latest order for the authenticated user
         $order = Order::where('user_id', Auth::id())->latest()->first();
 
         if (!$order) {
@@ -330,19 +331,32 @@ class CheckoutController extends Controller
         $order->grand_total += $tax_amount;
         $order->save();
 
-        // 🟢 Store values in the session for the success page
+        // Store values in the session for the success page
         Session::put('tax_amount', $tax_amount);
 
         // ✅ Send Thank You Email to Customer
         try {
-            Mail::to($order->user_email)->send(new OrderPlacedMail($order));
+            \Mail::to($order->user_email)->send(new OrderPlacedMail($order));
         } catch (\Exception $e) {
             \Log::error('Failed to send order confirmation email: ' . $e->getMessage());
-            // Optionally: notify admin or fallback logic
+        }
+
+        // ✅ Send Notification Email to the Vendor
+        if ($order->vendor_id) {
+            $vendor = User::find($order->vendor_id);
+
+            if ($vendor && $vendor->email) {
+                try {
+                    \Mail::to($vendor->email)->send(new VendorOrderNotificationMail($order, $vendor));
+                } catch (\Exception $e) {
+                    \Log::error('Failed to send vendor notification email: ' . $e->getMessage());
+                }
+            }
         }
 
         return view('front.success');
     }
+
 
 
     //     public function store(Request $request)
