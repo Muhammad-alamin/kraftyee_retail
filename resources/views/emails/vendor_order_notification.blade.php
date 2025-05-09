@@ -15,6 +15,6 @@
     <p>Please check your vendor dashboard for more details.</p>
 
     <br>
-    <p>Best regards,<br>Your Company Name</p>
+    <p>Best regards,<br>Kraftyee</p>
 </body>
 </html>

@@ -13,6 +13,6 @@
     <p>We'll notify you when your items are on their way.</p>
 
     <br>
-    <p>Best regards,<br>Your Company Name</p>
+    <p>Best regards,<br>Kraftyee</p>
 </body>
 </html>
