@@ -18,6 +18,6 @@
     <p>You can expect delivery within the next few days. If you have any questions, feel free to contact us.</p>
 
     <br>
-    <p>Best Regards,<br>Your Company Name</p>
+    <p>Best Regards,<br>kraftyee</p>
 </body>
 </html>

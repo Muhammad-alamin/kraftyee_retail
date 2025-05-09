@@ -78,8 +78,7 @@ class OrderController extends Controller
                 \Log::error('Failed to send order canceled email: ' . $e->getMessage());
             }
         }
-
-        Alert::success('Success', 'Order Status Changed Successfully');
+        session()->flash('success', 'Order Status Changed Successfully');
         return redirect()->back();
     }
 

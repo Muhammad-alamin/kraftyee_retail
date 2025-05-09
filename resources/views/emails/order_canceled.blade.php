@@ -18,6 +18,6 @@
     <p>If you have any questions, please contact us for more information.</p>
 
     <br>
-    <p>Best Regards,<br>Your Company Name</p>
+    <p>Best Regards,<br>Kraftyee</p>
 </body>
 </html>
