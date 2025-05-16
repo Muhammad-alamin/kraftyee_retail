@@ -684,14 +684,14 @@
                                                                 <span href="#" class="rating-reviews">No Review</span>
                                                             @endif
                                                         </div>
-                                                        <div class="product-price">
+                                                        {{-- <div class="product-price">
                                                             @if($brand_product->product_discount_price == null)
                                                                 <ins class="new-price">$ {{ number_format($brand_product->product_regular_price + $product->processing_fee,2) }}</ins>
                                                             @else
                                                                 <ins class="new-price">$ {{ number_format($brand_product->product_discount_price )}}</ins>
                                                                 <del class="old-price">$ {{number_format($brand_product->product_regular_price + $product->processing_fee,2)}}</del>
                                                             @endif
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                 </div>
                                         @endforeach
