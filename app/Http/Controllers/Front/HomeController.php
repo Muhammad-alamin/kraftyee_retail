@@ -608,7 +608,7 @@ class HomeController extends Controller
         $contactCustomer->customer_email = $request->email;
         $contactCustomer->description = $request->message;
         $contactCustomer->save();
-        Mail::to('alamin.softdevloper@gmail.com')->send(new ReceiveContactInfo($message));
+        Mail::to('pash78@gmail.com')->send(new ReceiveContactInfo($message));
         session()->flash('success', 'Message Send Successfully');
         //  Toastr::success('Message sent successfully', 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->back();
