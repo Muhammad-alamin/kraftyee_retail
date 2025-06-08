@@ -224,9 +224,9 @@
                                         <td>{{$order_deatail->product_name}}</td>
                                         <td>{{$order_deatail->product_qty}}</td>
                                         <td>$ {{ number_format( $order->grand_total,2)}}</td>
-                                        <td>{{ number_format($order->product_price,2)}}</td>
+                                        <td>{{ number_format($order_deatail->product->product_regular_price * $order_deatail->product_qty,2)}}</td>
                                         @if(isset($order_deatail->product->processing_fee))
-                                            <td>{{$order_deatail->product->processing_fee}}</td>
+                                            <td>{{ number_format($order_deatail->product->processing_fee * $order_deatail->product_qty,2)}}</td>
                                         @else
                                             <td class="text-danger">0</td>
                                         @endif

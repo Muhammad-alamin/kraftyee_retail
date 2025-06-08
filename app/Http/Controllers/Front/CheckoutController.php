@@ -181,14 +181,6 @@ class CheckoutController extends Controller
                 DB::table('products')->where('id', $pro->pro_id)
                     ->update(['product_quantity' => DB::raw('product_quantity -' . $pro->pro_quantity)]);
             }
-
-            $vendor_profit = new VendorProfit();
-            $vendor_profit->brand_id = $pro->product->brand_id;
-            $vendor_profit->vendor_id = $vendor_id->user_id;
-            $vendor_profit->order_id = $order->id;
-            $vendor_profit->order_details_id = $cartPro->id;
-            $vendor_profit->profit_amount = ($pro->pro_quantity * $pro->pro_price) - $cartPro->vendor_profit;
-            $vendor_profit->save();
         }
 
         // $commission = OrderDetails::with('brandCommission')->get();
@@ -271,13 +263,15 @@ class CheckoutController extends Controller
             ],
 
             'metadata' => [
-                'order_id' => $order->order_id,
+               'order_id' => $order->id,
+                'vendor_id' => $order->vendor_id,
 
             ],
 
             'payment_intent_data' => [
                 'metadata' => [
-                    'order_id' => $order->order_id,
+                    'order_id' => $order->id,
+                'vendor_id' => $order->vendor_id,
                 ]
             ],
 
@@ -330,6 +324,22 @@ class CheckoutController extends Controller
         $order->tax_amount = $tax_amount;
         $order->grand_total += $tax_amount;
         $order->save();
+
+        if (!empty($session->metadata)) {
+            $orderProfitAmount = Order::where('id', $session->metadata->order_id)->first();
+
+            $orderForProcessing = Order::with([
+                'order_details.product'
+            ])->find($orderProfitAmount->id);
+
+            foreach ($orderForProcessing->order_details as $detail) {
+                $vendor_profit = new VendorProfit();
+                $vendor_profit->vendor_id = $session->metadata->vendor_id;
+                $vendor_profit->order_id = $session->metadata->order_id;
+                $vendor_profit->profit_amount = $detail->product->product_regular_price * $detail->product_qty;
+                $vendor_profit->save();
+            }
+        }
 
         // Store values in the session for the success page
         Session::put('tax_amount', $tax_amount);
