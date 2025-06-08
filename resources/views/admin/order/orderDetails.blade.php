@@ -210,10 +210,10 @@
                                 <thead>
                                 <tr>
                                     <th>Product name</th>
-                                    <th>Price</th>
                                     <th>Quantity</th>
                                     <th>Sub total</th>
-                                    <th>Profit</th>
+                                    <th>Vendor Profit</th>
+                                    <th>Processing Fees</th>
 
                                 </tr>
                                 </thead>
@@ -222,13 +222,13 @@
                                     <?php $totalProPrice = $order_deatail->product_price * $order_deatail->product_qty ?>
                                     <tr>
                                         <td>{{$order_deatail->product_name}}</td>
-                                        <td>$ {{ number_format( $order_deatail->product_price)}}</td>
                                         <td>{{$order_deatail->product_qty}}</td>
-                                        <td>$ {{ number_format( $order_deatail->product_price * $order_deatail->product_qty)}}</td>
-                                        @if(isset($order_deatail->brandCommission->percentage))
-                                            <td>$ {{ number_format($totalProPrice * $order_deatail->brandCommission->percentage/100)}}</td>
+                                        <td>$ {{ number_format( $order->grand_total,2)}}</td>
+                                        <td>{{ number_format($order->product_price,2)}}</td>
+                                        @if(isset($order_deatail->product->processing_fee))
+                                            <td>{{$order_deatail->product->processing_fee}}</td>
                                         @else
-                                            <td class="text-danger">Commission not set</td>
+                                            <td class="text-danger">0</td>
                                         @endif
                                     </tr>
                                 @endforeach

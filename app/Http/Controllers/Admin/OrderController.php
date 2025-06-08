@@ -50,8 +50,8 @@ class OrderController extends Controller
         $d_id = decrypt($id);
         //        $data['orderDetails'] = OrderDetails::with('brandCommission')->get();
         $data['order'] = Order::with([
-            'order_details' => function ($brandCommission) {
-                return $brandCommission->with('brandCommission');
+            'order_details' => function ($product) {
+                return $product->with('product');
             }
         ])->find($d_id);
         return view('admin.order.orderDetails', $data);
